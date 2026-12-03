@@ -581,9 +581,9 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
    <div class="track"><span class="ico"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#7A5C28" stroke-width="1.6" aria-hidden="true"><path d="M11 3v16M3 11h16"/></svg></span><div><b>Open membership</b><p class="m">For students and researchers. Apply, get approved, and join straight away. Renewed every year.</p></div></div>
    <div class="track"><span class="ico"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#7A5C28" stroke-width="1.6" aria-hidden="true"><path d="m11 2 2.6 5.6 6 .7-4.5 4.1 1.2 6L11 15.4 5.7 18.4l1.2-6L2.4 8.3l6-.7z"/></svg></span><div><b>Merit-based Fellowship</b><p class="m">For distinguished researchers. Awarded after committee review. Held for life.</p></div></div>
   </div>
-  <div class="curbar rv"><span class="frate"><i></i>Founding rates 2026–27</span><div class="cur" id="cur" role="group" aria-label="Currency"><button type="button" data-c="INR">₹ INR</button><button type="button" data-c="USD">$ USD</button></div></div>
+  <div class="curbar rv"><span class="frate"><i></i>Founding rates 2026–27</span><div class="cur" id="cur" role="group" aria-label="Show prices for"><button type="button" data-c="INR">India · ₹ INR</button><button type="button" data-c="USD">International · $ USD</button></div></div>
   <div class="tiers4" id="tiers"></div>
-  <p class="m rv" style="margin-top:28px;font-size:15px">Founding rates apply to members approved during 2026–27. Fees are paid only after your application is approved — we email payment details with your approval. Indian prices are subject to GST where applicable.</p>
+  <p class="m rv" style="margin-top:28px;font-size:15px">Members in India pay in Indian rupees (₹); international members pay in US dollars ($). Founding rates apply to members approved during 2026–27. Fees are paid only after your application is approved — we email payment details with your approval. Indian prices are subject to GST where applicable.</p>
  </div></section>
 
  <section class="band dark"><div class="wrap found">
@@ -660,6 +660,7 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
     <label for="m-area">Main research area<select id="m-area" name="area"><option>Digital Technology &amp; Policy</option><option>Public Health &amp; Society</option><option>Climate &amp; Sustainability</option><option>More than one</option></select></label>
     <label for="m-orcid">ORCID iD (optional)<input id="m-orcid" name="orcid" placeholder="0000-0000-0000-0000"></label>
    </div>
+   <label for="m-country">Country of residence<input id="m-country" name="country" autocomplete="country-name" required></label>
    <p class="feeline" id="feeline" aria-live="polite"></p><input type="hidden" name="fee" id="m-fee">
    <div class="fellowx" id="fellowx" hidden>
     <div class="f2">
@@ -769,11 +770,12 @@ const TIERS=[
  {n:'Associate Member',g:'Open membership',who:'Academics, independent researchers and professionals.',dur:'Annual, renewable',pop:1,b:['Everything in Student membership','Join research working groups','Collaborate on community projects','Speak at DARAYAT events']},
  {n:'Fellow',g:'Merit-based',who:'Distinguished researchers with a significant record of contribution.',dur:'Lifetime',b:['Fellow certificate and card','Featured profile on our website','Reference letter on request','Lead working groups and projects']},
  {n:'Institutional Partner',g:'For organisations',who:'Universities, institutes and organisations.',dur:'Annual, renewable',b:['Memberships for your team','Joint research and events','Co-branded policy publications','Dedicated partnership contact']}];
-const RATE=95; /* ₹ per US$ used for all INR prices */
-const FEES={'Student Member':{usd:6,per:'year'},'Associate Member':{usd:18,per:'year',multi:{usd:45,years:3}},'Fellow':{usd:60,per:'one-time',note:'No application fee — payable only if awarded'},'Institutional Partner':{usd:250,per:'year'}};
-const inr=u=>u*RATE;
+/* Fees: members in India pay in INR; international members pay in USD (separate price lists). */
+const FEES={'Student Member':{inr:570,usd:10,per:'year'},'Associate Member':{inr:1710,usd:25,per:'year',multi:{inr:4275,usd:65,years:3}},'Fellow':{inr:5700,usd:80,per:'one-time',note:'No application fee — payable only if awarded'},'Institutional Partner':{inr:23750,usd:350,per:'year'}};
 const fmt=(v,c)=>c==='INR'?'₹'+v.toLocaleString('en-IN'):'$'+v.toLocaleString('en-US');
-const amt=(u,c)=>fmt(c==='INR'?inr(u):u,c);
+const amt=(f,c)=>fmt(c==='INR'?f.inr:f.usd,c);
+const REGION={INR:'For members in India',USD:'For international members'};
+const save=(f,c)=>{const k=c==='INR'?'inr':'usd';return Math.round((1-f.multi[k]/(f[k]*f.multi.years))*100);};
 let CUR=(()=>{try{const s=localStorage.getItem('darayat_cur');if(s==='INR'||s==='USD')return s;}catch(_){}
  const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');return /Calcutta|Kolkata/.test(tz)?'INR':'USD';})();
 const BEN=[['Membership certificate',[1,1,1,1]],['Digital member card with member ID',[1,1,1,0]],['Listing in the member directory',[1,1,1,1]],['Online membership verification',[1,1,1,1]],['Seminars, workshops and reading groups',[1,1,1,1]],['Write for The DARAYAT Review',[1,1,1,0]],['Mentoring from Fellows',[1,0,0,0]],['Join research working groups',[0,1,1,1]],['Speak at DARAYAT events',[0,1,1,0]],['Lead working groups and projects',[0,0,1,0]],['Featured profile on the website',[0,0,1,0]],['Reference letter on request',[0,0,1,0]],['Co-branded publications and joint events',[0,0,0,1]],['Founding Member badge (approved in 2026)',[1,1,1,1]],['Duration',['1 year','1 year (or 3 years)','Lifetime','1 year']],['FEE_ROW',[0,0,0,0]]];
@@ -781,6 +783,7 @@ const MEMBERS=[ /* add approved members here: {id:'DRY-2026-0001',name:'',grade:
 const FAQ=[
  ['Who can join DARAYAT?','Students, researchers, academics and professionals interested in how emerging technologies are governed. Student and Associate membership are open to anyone who meets the description; Fellowship is merit-based.'],
  ['How much does membership cost?','FAQ_FEES'],
+ ['Which currency do I pay in?','Members based in India pay in Indian rupees (₹). Members outside India pay in US dollars ($). Choose India or International above the membership grades to see the prices that apply to you.'],
  ['When do I pay?','Only after your application is approved. We email you the payment details together with your approval, and your membership starts once payment is received.'],
  ['How long does membership last?','Student and Institutional memberships last one year and can be renewed. Associate membership lasts one year, or three years if you choose the three-year option. Fellowship is held for life.'],
  ['How are Fellows selected?','Applications and nominations are screened for eligibility and then assessed by the Fellowship Committee on research record, impact and contribution. There is no application fee; the one-time lifetime fee is payable only if Fellowship is awarded.'],
@@ -803,20 +806,20 @@ $('#focusCards').innerHTML=AREAS.map(cardHTML).join('');
 $('#focusCards2').innerHTML=AREAS.map(cardHTML).join('');
 $('#does').innerHTML=DOES.map((d,i)=>`<div class="rv d${i+1}"><p class="n">0${i+1}</p><h3>${esc(d[0])}</h3><p class="m">${esc(d[1])}</p></div>`).join('');
 $('#disc').innerHTML=DISC.map(d=>`<div><h3>${esc(d[0])}</h3><p class="m">${esc(d[1])}</p></div>`).join('');
-function feeHTML(t){const f=FEES[t.n],o=CUR==='INR'?'USD':'INR';
- return `<div class="fee"><div class="price"><b>${amt(f.usd,CUR)}</b><span>${f.per==='year'?'/ year':'one-time · lifetime'}</span></div><span class="alt">≈ ${amt(f.usd,o)}</span>${f.multi?`<span class="extra">or ${amt(f.multi.usd,CUR)} for ${f.multi.years} years — save ${Math.round((1-f.multi.usd/(f.usd*f.multi.years))*100)}%</span>`:''}${f.note?`<span class="extra">${esc(f.note)}</span>`:''}</div>`;}
+function feeHTML(t){const f=FEES[t.n];
+ return `<div class="fee"><span class="alt" style="margin:0 0 8px">${REGION[CUR]}</span><div class="price"><b>${amt(f,CUR)}</b><span>${f.per==='year'?'/ year':'one-time · lifetime'}</span></div>${f.multi?`<span class="extra">or ${amt(f.multi,CUR)} for ${f.multi.years} years — save ${save(f,CUR)}%</span>`:''}${f.note?`<span class="extra">${esc(f.note)}</span>`:''}</div>`;}
 function drawTiers(){
  $('#tiers').innerHTML=TIERS.map((t,i)=>`<div class="tier in${t.pop?' pop':''}">${t.pop?'<span class="tag">Most popular</span>':''}<p class="grade">${esc(t.g)}</p><h3>${esc(t.n)}</h3><p class="who">${esc(t.who)}</p>${feeHTML(t)}<ul>${t.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${t.pop?'gold':'ink'}" href="#apply" data-tier="${esc(t.n==='Associate Member'?'Associate Member (1 year)':t.n)}">Apply ${t.n==='Fellow'?'for Fellowship':'now'} <span class="ar" aria-hidden="true">→</span></a></div>`).join('');
  $$('#cur button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===CUR)));
 }
 $('#tiers').addEventListener('click',e=>{const a=e.target.closest('[data-tier]');if(!a)return;e.preventDefault();$('#m-type').value=a.dataset.tier;fellowToggle();$('#apply').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>$('#m-name').focus({preventScroll:true}),RM?0:600);});
-function drawCmp(){$('#cmp').innerHTML=`<table><thead><tr><th scope="col">Benefit</th>${TIERS.map(t=>`<th scope="col"${t.pop?' class="hl"':''}>${esc(t.n)}</th>`).join('')}</tr></thead><tbody>${BEN.map(([b,v])=>b==='FEE_ROW'?`<tr><td><b>Founding fee</b></td>${TIERS.map(t=>{const f=FEES[t.n];return `<td${t.pop?' class="hl"':''}><b>${amt(f.usd,CUR)}</b><br><span class="m" style="font-size:13px">${f.per==='year'?'per year':'one-time'}</span></td>`;}).join('')}</tr>`:`<tr><td>${esc(b)}</td>${v.map((x,i)=>`<td${TIERS[i].pop?' class="hl"':''}>${x===1?'<span class="yes" aria-label="Included">✓</span>':x===0?'<span class="no" aria-label="Not included">—</span>':esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
-function faqFees(){const F=FEES;return `Founding rates for 2026–27: Student Member ${amt(F['Student Member'].usd,'INR')} ($${F['Student Member'].usd}) per year; Associate Member ${amt(F['Associate Member'].usd,'INR')} ($${F['Associate Member'].usd}) per year, or ${amt(F['Associate Member'].multi.usd,'INR')} ($${F['Associate Member'].multi.usd}) for three years; Fellow ${amt(F['Fellow'].usd,'INR')} ($${F['Fellow'].usd}) one-time for life, with no application fee; Institutional Partner ${amt(F['Institutional Partner'].usd,'INR')} ($${F['Institutional Partner'].usd}) per year. Indian prices are subject to GST where applicable.`;}
+function drawCmp(){$('#cmp').innerHTML=`<table><thead><tr><th scope="col">Benefit</th>${TIERS.map(t=>`<th scope="col"${t.pop?' class="hl"':''}>${esc(t.n)}</th>`).join('')}</tr></thead><tbody>${BEN.map(([b,v])=>b==='FEE_ROW'?`<tr><td><b>Founding fee</b><br><span class="m" style="font-size:13px">${REGION[CUR].toLowerCase().replace(/^for /,'')}</span></td>${TIERS.map(t=>{const f=FEES[t.n];return `<td${t.pop?' class="hl"':''}><b>${amt(f,CUR)}</b><br><span class="m" style="font-size:13px">${f.per==='year'?'per year':'one-time'}</span></td>`;}).join('')}</tr>`:`<tr><td>${esc(b)}</td>${v.map((x,i)=>`<td${TIERS[i].pop?' class="hl"':''}>${x===1?'<span class="yes" aria-label="Included">✓</span>':x===0?'<span class="no" aria-label="Not included">—</span>':esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
+function faqFees(){const F=FEES,S=F['Student Member'],A=F['Associate Member'],W=F['Fellow'],I=F['Institutional Partner'];return `Founding rates for 2026–27. Members in India pay in Indian rupees: Student Member ${amt(S,'INR')} per year; Associate Member ${amt(A,'INR')} per year or ${amt(A.multi,'INR')} for three years; Fellow ${amt(W,'INR')} one-time for life; Institutional Partner ${amt(I,'INR')} per year. Indian prices are subject to GST where applicable. International members pay in US dollars: Student Member ${amt(S,'USD')} per year; Associate Member ${amt(A,'USD')} per year or ${amt(A.multi,'USD')} for three years; Fellow ${amt(W,'USD')} one-time for life; Institutional Partner ${amt(I,'USD')} per year. There is no application fee for Fellowship.`;}
 function drawFaq(){const open=[...$$('#faq details')].map(d=>d.open);$('#faq').innerHTML=FAQ.map(([q,a],i)=>`<details${open[i]?' open':''}><summary>${esc(q)}</summary><p>${esc(a==='FAQ_FEES'?faqFees():a)}</p></details>`).join('');}
-function feeFor(type){if(type==='Associate Member (3 years)'){const m=FEES['Associate Member'].multi;return {u:m.usd,per:'for 3 years'};}const k=type.replace(/ \(1 year\)$/,'');const f=FEES[k];return f?{u:f.usd,per:f.per==='year'?'per year':'one-time, lifetime'}:null;}
-function drawFeeLine(){const t=$('#m-type').value,f=feeFor(t);if(!f){$('#feeline').textContent='';$('#m-fee').value='';return;}
- const o=CUR==='INR'?'USD':'INR';$('#feeline').innerHTML=`Founding fee for this grade: <b>${amt(f.u,CUR)}</b> (≈ ${amt(f.u,o)}) ${esc(f.per)}${t==='Fellow'?' — payable only if awarded.':'. Payable after approval.'}`;
- $('#m-fee').value=`${amt(f.u,'INR')} / ${amt(f.u,'USD')} ${f.per}`;}
+function feeFor(type){if(type==='Associate Member (3 years)'){return {f:FEES['Associate Member'].multi,per:'for 3 years'};}const k=type.replace(/ \(1 year\)$/,'');const f=FEES[k];return f?{f,per:f.per==='year'?'per year':'one-time, lifetime'}:null;}
+function drawFeeLine(){const t=$('#m-type').value,x=feeFor(t);if(!x){$('#feeline').textContent='';$('#m-fee').value='';return;}
+ $('#feeline').innerHTML=`Founding fee for this grade: <b>${amt(x.f,'INR')}</b> ${esc(x.per)} for members in India, or <b>${amt(x.f,'USD')}</b> ${esc(x.per)} for international members${t==='Fellow'?' — payable only if awarded.':'. Payable after approval.'}`;
+ $('#m-fee').value=`${amt(x.f,'INR')} (India) / ${amt(x.f,'USD')} (international) ${x.per}`;}
 function setCur(c){CUR=c;try{localStorage.setItem('darayat_cur',c);}catch(_){}drawTiers();drawCmp();drawFeeLine();}
 $('#cur').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCur(b.dataset.c);});
 drawTiers();drawCmp();drawFaq();
@@ -987,7 +990,7 @@ function wire(id,prefix,subject,fields){
   const a=document.createElement('a');a.href=`mailto:info@darayat.com?subject=${encodeURIComponent(subject(v))}&body=${encodeURIComponent(bodies[prefix])}`;a.click();
  });
 }
-wire('mform','m',v=>'Membership application: '+v('type'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['aff','Please enter your university or organisation.'],['qual','Please enter your highest qualification.'],['yrs','Please enter your years of research experience.'],['cv','Please add a link to your CV or research profile (starting with https://).'],['msg','Please complete the last field.']]);
+wire('mform','m',v=>'Membership application: '+v('type'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['aff','Please enter your university or organisation.'],['country','Please enter your country of residence.'],['qual','Please enter your highest qualification.'],['yrs','Please enter your years of research experience.'],['cv','Please add a link to your CV or research profile (starting with https://).'],['msg','Please complete the last field.']]);
 wire('sform','s',v=>'Article submission: '+v('title'),[['name','Please enter your name.'],['email','Please enter the email you used for membership.'],['aff','Please enter your affiliation.'],['title','Please enter the article title.'],['words','Please enter the approximate word count.'],['abs','Please add a short abstract.'],['link','Please add a link to your manuscript (starting with https://).'],['bio','Please add a short author bio.'],['c1','Article submissions are open to DARAYAT members only.'],['c2','Please confirm the article is your original, unpublished work.'],['c3','Please agree to editorial review and revision.']]);
 wire('cform','c',v=>'Enquiry: '+v('topic'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['msg','Please write your message.']]);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(bodies[b.dataset.copy]||'');b.textContent='copied';}catch(_){b.textContent='copy not available here — please select and copy your text';}});
