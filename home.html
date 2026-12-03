@@ -193,6 +193,72 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 @keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.15)}}
 .cta-band .wrap{position:relative;text-align:center;display:grid;justify-items:center}
 .cta-band h2{font-size:clamp(40px,6vw,80px);max-width:960px}
+
+/* ===== newspaper blog ===== */
+.paper{background:#FBFAF6}
+.mast{padding-top:40px;text-align:center}
+.mast .tl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.mast .tl a{color:var(--brassD);font-weight:600}
+.mast h1{font:500 clamp(52px,10vw,128px)/.95 var(--serif);letter-spacing:-.03em;padding:32px 0 14px}
+.mast .sub{font:italic 400 clamp(17px,1.8vw,21px) var(--serif);color:var(--ink2);padding-bottom:24px}
+.dbl{border-top:4px double var(--ink)}
+.secbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:10px 0;border-bottom:1px solid var(--ink)}
+.secs{display:flex;flex-wrap:wrap;gap:2px 4px}
+.secs button{background:none;border:0;font:600 15px var(--sans);color:var(--ink2);padding:10px 12px;min-height:44px;cursor:pointer;position:relative}
+.secs button::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--brass);transform:scaleX(0);transition:transform .3s var(--ease)}
+.secs button:hover{color:var(--ink)}.secs button[aria-pressed=true]{color:var(--ink)}.secs button[aria-pressed=true]::after{transform:scaleX(1)}
+.secbar .search{flex:0 1 300px}
+.tick{display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.tick b{flex:none;background:var(--ink);color:var(--brass);font-size:13px;letter-spacing:.04em;padding:6px 12px;margin:10px 0}
+.tick .rail{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tick .run{display:inline-flex;gap:48px;animation:mq 50s linear infinite;font:400 17px var(--serif)}
+.tick .run a:hover{color:var(--brassD)}
+.front{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);border-bottom:1px solid var(--ink)}
+.leadst{padding:40px 40px 48px 0;border-right:1px solid var(--line)}
+.side{padding:40px 0 48px 40px}
+@media(max-width:900px){.front{grid-template-columns:1fr}.leadst{padding:32px 0;border-right:0;border-bottom:1px solid var(--line)}.side{padding:32px 0}}
+.leadst .pic{aspect-ratio:16/9;overflow:hidden;background:var(--ink)}
+.leadst .pic img,.story .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.leadst a:hover .pic img,.story:hover .pic img{transform:scale(1.04)}
+.sec{font-size:13px;font-weight:600;color:var(--brassD);letter-spacing:.03em;margin:22px 0 10px}
+.leadst h2{font:400 clamp(34px,4.4vw,58px)/1.04 var(--serif);letter-spacing:-.015em}
+.leadst a:hover h2,.story:hover h3,.lst a:hover h3{color:var(--brassD)}
+.dek{font:400 20px/1.5 var(--serif);color:var(--ink2);margin-top:16px;max-width:720px}
+.by{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:18px}
+.by b{color:var(--ink);font-weight:600}
+.side h4{margin:0 0 8px;font:600 14px var(--sans);letter-spacing:.04em;color:var(--brassD)}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.lst li:last-child{border-bottom:0}
+.lst .no{font:400 36px/1 var(--serif);color:var(--brass)}
+.lst h3{font:400 21px/1.25 var(--serif);transition:color .3s}
+.lst .by{margin-top:8px}
+.morehead{display:flex;align-items:center;gap:16px;margin:56px 0 32px;font:600 14px var(--sans);letter-spacing:.04em;color:var(--brassD)}
+.morehead::after{content:"";flex:1;height:1px;background:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:48px 40px}
+.story{display:block}
+.story .pic{aspect-ratio:3/2;overflow:hidden}
+.story h3{font:400 24px/1.22 var(--serif);transition:color .3s}
+.story p.x{margin-top:10px;font-size:16px;color:var(--ink2)}
+.status{font-size:14px;color:var(--mute);text-align:center;padding:12px 0 0}
+/* submission desk */
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,6vw,88px);align-items:start}
+@media(max-width:900px){.desk{grid-template-columns:1fr}}
+.flow{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:0}
+.flow li{position:relative;padding:0 0 28px 56px}
+.flow li::before{content:attr(data-n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;border:1px solid var(--brass);color:var(--brass);display:grid;place-items:center;font:600 14px var(--sans)}
+.flow li::after{content:"";position:absolute;left:18px;top:40px;bottom:4px;width:1px;background:rgba(201,169,110,.35)}
+.flow li:last-child::after{display:none}
+.flow h3{font-size:18px;margin-bottom:4px}
+.guide{margin-top:16px;padding:28px;border:1px solid rgba(246,244,239,.15)}
+.guide h3{font:400 24px var(--serif);margin-bottom:14px}
+.guide ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--onm);font-size:16px}
+.sform{background:var(--paper);color:var(--ink);padding:clamp(24px,4vw,44px)}
+.sform h3{font:400 30px var(--serif);margin-bottom:6px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px}
+.chk input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.lock{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);background:var(--brass);padding:5px 12px;border-radius:99px;margin-bottom:18px}
+
 /* footer */
 footer{background:#070F1C;color:#A3AAB6;font-size:15px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:40px;padding-top:88px;padding-bottom:56px}
@@ -350,24 +416,79 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
 
 <!-- ================= BLOG ================= -->
 <div data-page="blog" hidden>
- <section class="phero sandb"><div class="wrap">
-  <p class="crumb"><a href="#home">Home</a> / Blog</p>
-  <h1 class="rv">The DARAYAT Blog</h1>
-  <p class="lead rv d1" style="margin-top:28px">Research, analysis and commentary from our community on AI, security, governance and responsible innovation.</p>
- </div></section>
- <section class="band" style="padding-top:72px"><div class="wrap">
-  <div id="featured"></div>
-  <div class="tools">
-   <div class="filters" id="filters" role="group" aria-label="Filter by topic"></div>
-   <label class="search" for="q"><span style="position:absolute;left:-9999px">Search articles</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#5B6576" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 4 4"/></svg><input id="q" type="search" placeholder="Search articles" autocomplete="off"></label>
+ <section class="paper">
+  <div class="wrap mast">
+   <div class="tl"><span id="dateline"></span><span>Research and commentary from the DARAYAT community</span><a href="#submit" data-jump="submit">Submit an article →</a></div>
+   <h1>The DARAYAT Review</h1>
+   <p class="sub">Evidence and ideas for the responsible governance of technology</p>
   </div>
-  <div class="g3" id="allPosts" style="gap:56px 40px"></div>
-  <p id="empty" class="m" hidden>No articles match your search. Try another word or topic.</p>
- </div></section>
- <section class="band dark"><div class="wrap g2" style="align-items:center">
-  <div class="rv"><p class="kick">Write for us</p><h2>Members publish on the DARAYAT Blog.</h2></div>
-  <div class="rv d2"><p class="lead">Share your research, policy analysis or commentary with a growing audience of researchers and decision-makers. Every submission is reviewed by our editors.</p><div class="acts"><a class="btn gold" href="#membership">Become a member <span class="ar" aria-hidden="true">→</span></a><a class="btn line" href="#contact">Pitch an article</a></div></div>
- </div></section>
+  <div class="wrap">
+   <div class="dbl"></div>
+   <div class="secbar">
+    <div class="secs" id="secs" role="group" aria-label="Sections"></div>
+    <label class="search" for="q"><span style="position:absolute;left:-9999px">Search articles</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#5B6576" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 4 4"/></svg><input id="q" type="search" placeholder="Search the Review" autocomplete="off"></label>
+   </div>
+   <div class="tick" aria-label="Latest headlines"><b>LATEST</b><div class="rail"><div class="run" id="ticker"></div></div></div>
+   <div id="front"></div>
+   <div id="moreWrap"><p class="morehead">MORE STORIES</p><div class="cols" id="more"></div></div>
+   <p id="empty" class="m" style="padding:48px 0;text-align:center" hidden>No articles match your search. Try another word or section.</p>
+   <p class="status" id="status"></p>
+  </div>
+  <div style="height:96px"></div>
+ </section>
+
+ <section class="band dark" id="submit">
+  <div class="wrap desk">
+   <div class="rv">
+    <span class="lock"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="6" width="9" height="6.5" rx="1"/><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/></svg>Members only</span>
+    <h2>Write for The DARAYAT Review.</h2>
+    <p class="lead" style="margin-top:20px">Articles are written by DARAYAT members and published after editorial review and revision.</p>
+    <ol class="flow">
+     <li data-n="1"><h3>Submit</h3><p class="m">Send your article using the form, from the email address you used for membership.</p></li>
+     <li data-n="2"><h3>Editorial review</h3><p class="m">Our editors confirm your membership and review the piece for quality, accuracy and fit.</p></li>
+     <li data-n="3"><h3>Revision</h3><p class="m">We send you comments by email and work with you on a final version.</p></li>
+     <li data-n="4"><h3>Publication</h3><p class="m">Your article appears in the Review with your name and affiliation.</p></li>
+    </ol>
+    <div class="guide">
+     <h3>Author guidelines</h3>
+     <ul>
+      <li>Original work that has not been published elsewhere.</li>
+      <li>1,200–2,500 words, written for an informed general reader.</li>
+      <li>Sources cited with links or references.</li>
+      <li>Share your draft as a Google Docs or OneDrive link with view access.</li>
+      <li>Include a 2–3 sentence author bio and your affiliation.</li>
+     </ul>
+    </div>
+    <p class="m" style="margin-top:24px">Not a member yet? <a class="more" href="#membership">Apply for membership →</a></p>
+   </div>
+   <form id="sform" class="sform rv d2" novalidate>
+    <h3>Article submission</h3>
+    <p class="m" style="margin-bottom:8px">All fields are required unless marked optional.</p>
+    <div class="f2">
+     <label for="s-name">Full name<input id="s-name" name="name" autocomplete="name" required></label>
+     <label for="s-email">Membership email<input id="s-email" name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <div class="f2">
+     <label for="s-mid">Member ID (optional)<input id="s-mid" name="mid"></label>
+     <label for="s-aff">Affiliation<input id="s-aff" name="aff" autocomplete="organization" required></label>
+    </div>
+    <label for="s-title">Article title<input id="s-title" name="title" required></label>
+    <div class="f2">
+     <label for="s-sec">Section<select id="s-sec" name="sec"><option>Digital Technology &amp; Policy</option><option>Public Health &amp; Society</option><option>Climate &amp; Sustainability</option><option>Commentary</option><option>Student Voices</option></select></label>
+     <label for="s-words">Approximate word count<input id="s-words" name="words" inputmode="numeric" required></label>
+    </div>
+    <label for="s-abs">Abstract (up to 150 words)<textarea id="s-abs" name="abs" required style="min-height:120px"></textarea></label>
+    <label for="s-link">Link to your manuscript<input id="s-link" name="link" type="url" placeholder="https://docs.google.com/…" required></label>
+    <label for="s-bio">Short author bio<textarea id="s-bio" name="bio" required style="min-height:90px"></textarea></label>
+    <label class="chk"><input type="checkbox" name="c1" required> I am a current DARAYAT member.</label>
+    <label class="chk"><input type="checkbox" name="c2" required> This is my original work and has not been published elsewhere.</label>
+    <label class="chk"><input type="checkbox" name="c3" required> I agree to editorial review and revision before publication.</label>
+    <p class="err" id="serr" role="alert"></p>
+    <div><button class="btn ink" type="submit">Prepare submission <span class="ar" aria-hidden="true">→</span></button></div>
+    <div class="note" id="snote" hidden>Your email app should open with your submission ready to send to <b>info@darayat.com</b>. If it doesn't, <button type="button" class="linkbtn" data-copy="s">copy your submission</button> and email it to us. We'll confirm receipt by email.</div>
+   </form>
+  </div>
+ </section>
 </div>
 
 <!-- ================= MEMBERSHIP ================= -->
@@ -508,23 +629,74 @@ const POSTS=[
  {t:'The Age of AI Governance: Why Regulation Is No Longer Optional',d:'3 March 2026',tag:'Governance',img:'2026/03/fibg2-768x512.png',bg:'#173A35',x:'AI is now embedded in everyday life. The case for governance that keeps pace with it.',u:'https://darayat.com/the-age-of-ai-governance-why-regulation-is-no-longer-optional/'},
  {t:'Responsible AI: Toward Ethical Stewardship in an Era of Accelerating Innovation',d:'2 March 2026',tag:'Ethics',img:'2026/03/fibg1-768x512.png',bg:'#ECE6DA',x:'As AI moves from novelty to infrastructure, what does responsible stewardship require?',u:'https://darayat.com/responsible-ai-toward-ethical-stewardship-in-an-era-of-accelerating-innovation/'}];
 
-const pic=p=>`<div class="pic" style="background:${p.bg}"><img src="${U+esc(p.img)}" alt="" loading="lazy" width="768" height="512" onerror="this.remove()"></div>`;
-const postHTML=(p,i)=>`<a class="post rv d${i%3+1}" href="${esc(p.u)}">${pic(p)}<p class="meta"><b>${esc(p.tag)}</b><span>${esc(p.d)}</span></p><h3>${esc(p.t)}</h3><p>${esc(p.x)}</p></a>`;
 const cardHTML=(a,i)=>`<a class="card ${a.cls} rv d${i+1}" href="#${a.id}">${ICON[a.id]}<div><h3>${esc(a.name)}</h3><p>${esc(a.short)}</p><span class="go">Explore <span aria-hidden="true">→</span></span></div></a>`;
 
 $('#marq').innerHTML=[...Array(2)].map(()=>['Artificial intelligence','Digital governance','Cybersecurity','Public health','Climate & sustainability','Human rights','Global South','Responsible innovation'].map(w=>`<span>${w}</span>`).join('')).join('');
 $('#aud').innerHTML=AUD.map((a,i)=>`<div class="rv d${i+1}"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#C9A96E" stroke-width="1.5" aria-hidden="true">${a[2]}</svg><h3>${esc(a[0])}</h3><p class="m">${esc(a[1])}</p></div>`).join('');
 $('#focusCards').innerHTML=AREAS.map(cardHTML).join('');
 $('#focusCards2').innerHTML=AREAS.map(cardHTML).join('');
-$('#latest').innerHTML=POSTS.slice(0,3).map(postHTML).join('');
 $('#does').innerHTML=DOES.map((d,i)=>`<div class="rv d${i+1}"><p class="n">0${i+1}</p><h3>${esc(d[0])}</h3><p class="m">${esc(d[1])}</p></div>`).join('');
 $('#disc').innerHTML=DISC.map(d=>`<div><h3>${esc(d[0])}</h3><p class="m">${esc(d[1])}</p></div>`).join('');
 $('#tiers').innerHTML=TIERS.map((t,i)=>`<div class="tier rv d${i+1}${t.pop?' pop':''}">${t.pop?'<span class="tag">Most popular</span>':''}<h3>${esc(t.n)}</h3><p class="who">${esc(t.who)}</p><p class="fee">Fee to be announced</p><ul>${t.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${t.pop?'gold':'ink'}" href="#apply" data-tier="${esc(t.n)}">Apply as ${esc(t.n.split(' ')[0].toLowerCase()==='institutional'?'a partner':'a '+t.n.split(' ')[0].toLowerCase())} <span class="ar" aria-hidden="true">→</span></a></div>`).join('');
 $('#tiers').addEventListener('click',e=>{const a=e.target.closest('[data-tier]');if(!a)return;e.preventDefault();$('#m-type').value=a.dataset.tier;$('#apply').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>$('#m-name').focus({preventScroll:true}),RM?0:600);});
 
+/* ===== blog: live WordPress posts (falls back to the built-in list) ===== */
+const txt=h=>{const d=new DOMParser().parseFromString(String(h||''),'text/html');return (d.body.textContent||'').replace(/\s+/g,' ').trim();};
+const JUNK=['Uncategorized','Apps','Gadget','Games','Marketing','Reviews','Software','Technology','Editors Pick','Must Read'];
+const fmtDate=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+POSTS.forEach(p=>{p.img=U+p.img;p.sec=p.tag;p.au='';p.min=0;});
+let SECS=['All'],sec='All',qtxt='';
+const by=p=>`<p class="by">${p.au?`<b>${esc(p.au)}</b>`:''}<span>${esc(p.d)}</span>${p.min?`<span>${p.min} min read</span>`:''}</p>`;
+const ph=(p,cls)=>`<div class="pic" style="background:${p.bg||'#0B1626'}">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`;
+const storyHTML=(p,i)=>`<a class="story rv d${i%3+1}" href="${esc(p.u)}">${ph(p)}<p class="sec">${esc(p.sec)}</p><h3>${esc(p.t)}</h3><p class="x">${esc(p.x)}</p>${by(p)}</a>`;
+const postHTML=(p,i)=>`<a class="post rv d${i%3+1}" href="${esc(p.u)}">${ph(p)}<p class="meta"><b>${esc(p.sec)}</b><span>${esc(p.d)}</span></p><h3>${esc(p.t)}</h3><p>${esc(p.x)}</p></a>`;
+function renderHomeLatest(){$('#latest').innerHTML=POSTS.slice(0,3).map(postHTML).join('');}
+function drawPosts(){
+ const t=qtxt.toLowerCase();
+ const list=POSTS.filter(p=>(sec==='All'||p.sec===sec)&&(!t||(p.t+' '+p.x+' '+p.sec+' '+p.au).toLowerCase().includes(t)));
+ $('#secs').innerHTML=SECS.map(x=>`<button type="button" data-s="${esc(x)}" aria-pressed="${x===sec}">${esc(x)}</button>`).join('');
+ $('#ticker').innerHTML=[...POSTS,...POSTS].slice(0,Math.max(2,POSTS.length)*2).map(p=>`<a href="${esc(p.u)}">${esc(p.t)}</a>`).join('<span aria-hidden="true" style="color:var(--brass)">✦</span>');
+ $('#empty').hidden=list.length>0;
+ if(!list.length){$('#front').innerHTML='';$('#moreWrap').hidden=true;return;}
+ const [L,...rest]=list, side=rest.slice(0,4), more=rest.slice(4);
+ $('#front').innerHTML=`<div class="front"><article class="leadst rv"><a href="${esc(L.u)}">${ph(L)}<p class="sec">${esc(L.sec)}</p><h2>${esc(L.t)}</h2><p class="dek">${esc(L.x)}</p>${by(L)}</a></article>
+  <aside class="side rv d2"><h4>LATEST</h4><ol class="lst">${(side.length?side:[]).map((p,i)=>`<li><span class="no">${i+1}</span><a href="${esc(p.u)}"><p class="sec" style="margin:0 0 6px">${esc(p.sec)}</p><h3>${esc(p.t)}</h3>${by(p)}</a></li>`).join('')||'<li style="display:block"><p class="m">More articles are on the way. Members can <a class="more" href="#submit" data-jump="submit">submit an article</a>.</p></li>'}</ol></aside></div>`;
+ $('#moreWrap').hidden=!more.length;
+ $('#more').innerHTML=more.map(storyHTML).join('');
+ observe();
+}
+$('#secs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=b.dataset.s;drawPosts();});
+$('#q').addEventListener('input',e=>{qtxt=e.target.value.trim();drawPosts();});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.jump);el&&el.scrollIntoView({behavior:RM?'auto':'smooth'});});
+$('#dateline').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function setSecs(){SECS=['All',...new Set(POSTS.map(p=>p.sec))];if(!SECS.includes(sec))sec='All';}
+setSecs();
+async function loadLive(){
+ if(!/^https?:$/.test(location.protocol))return;
+ try{
+  const r=await fetch('/wp-json/wp/v2/posts?per_page=30&_embed=author,wp:featuredmedia,wp:term&_fields=link,date,title,excerpt,content,_links,_embedded',{credentials:'omit'});
+  if(!r.ok)throw 0;
+  const data=await r.json();
+  if(!Array.isArray(data)||!data.length)throw 0;
+  const bgs=['#0B1626','#344155','#173A35','#ECE6DA'];
+  const KNOWN=Object.fromEntries(POSTS.map(x=>[x.u,x.sec]));
+  POSTS.length=0;
+  data.forEach((p,i)=>{
+   const em=p._embedded||{},m=(em['wp:featuredmedia']||[])[0]||{},sz=(m.media_details&&m.media_details.sizes)||{};
+   const img=(sz.medium_large||sz.large||sz.full||{}).source_url||m.source_url||'';
+   const cats=((em['wp:term']||[])[0]||[]).map(c=>txt(c.name)).filter(n=>n&&!JUNK.includes(n));
+   const au=((em.author||[])[0]||{}).name||'';
+   const words=txt(p.content&&p.content.rendered).split(' ').length;
+   POSTS.push({t:txt(p.title&&p.title.rendered),x:txt(p.excerpt&&p.excerpt.rendered).replace(/\s*\[?…\]?$|\s*\[&hellip;\]$/,'').slice(0,240),u:p.link,d:fmtDate(p.date),img,bg:bgs[i%4],sec:cats[0]||KNOWN[p.link]||'Commentary',au:au.includes('@')?'':au,min:Math.max(1,Math.round(words/220))});
+  });
+  setSecs();drawPosts();renderHomeLatest();observe();
+  $('#status').textContent='';
+ }catch(_){ /* keep the built-in list */ }
+}
+
 AREAS.forEach((a,i)=>{
  const nx=AREAS[(i+1)%3];
- const rel=POSTS.filter(p=>a.id==='digital-policy'?p.tag!=='Ethics':(p.tag==='Ethics'||p.tag==='Governance')).slice(0,2);
+ const rel=POSTS.filter(p=>a.id==='digital-policy'?p.sec!=='Ethics':(p.sec==='Ethics'||p.sec==='Governance')).slice(0,2);
  document.querySelector(`[data-page="${a.id}"]`).innerHTML=`
  <section class="phero ${a.hero}"><span class="orb" aria-hidden="true"></span><div class="wrap">
   <p class="crumb"><a href="#home">Home</a> / <a href="#focus-areas">Research areas</a> / ${esc(a.name)}</p>
@@ -547,21 +719,6 @@ AREAS.forEach((a,i)=>{
   <div class="next" style="margin-top:72px"><a class="btn ink" href="#contact">Collaborate with us <span class="ar" aria-hidden="true">→</span></a><a href="#${nx.id}" style="text-align:right"><span class="m" style="font-size:14px">Next research area</span><b>${esc(nx.name)} →</b></a></div>
  </div></section>`;
 });
-
-/* blog: featured + filters + search */
-const F=POSTS[0];
-$('#featured').innerHTML=`<a class="post feat rv" href="${esc(F.u)}">${pic(F)}<div><p class="meta"><b>Featured</b><span>${esc(F.tag)}</span><span>${esc(F.d)}</span></p><h3>${esc(F.t)}</h3><p style="font-size:18px">${esc(F.x)}</p><p style="margin-top:24px"><span class="more">Read article <span aria-hidden="true">→</span></span></p></div></a>`;
-const TAGS=['All',...new Set(POSTS.map(p=>p.tag))];let tag='All',q='';
-const drawPosts=()=>{
- const t=q.toLowerCase();
- const list=POSTS.filter(p=>(tag==='All'||p.tag===tag)&&(!t||(p.t+' '+p.x+' '+p.tag).toLowerCase().includes(t)));
- $('#allPosts').innerHTML=list.map(postHTML).join('');
- $('#empty').hidden=list.length>0;
- $('#filters').innerHTML=TAGS.map(x=>`<button type="button" data-t="${esc(x)}" aria-pressed="${x===tag}">${esc(x)}</button>`).join('');
- observe();
-};
-$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.t;drawPosts();});
-$('#q').addEventListener('input',e=>{q=e.target.value.trim();drawPosts();});
 
 /* scroll reveal */
 const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
@@ -601,6 +758,7 @@ menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.set
 const route=()=>{
  let h=(location.hash||'#home').slice(1);
  if(h==='apply'){location.hash='membership';setTimeout(()=>$('#apply').scrollIntoView(),50);return;}
+ if(h==='submit'){location.hash='blog';setTimeout(()=>$('#submit').scrollIntoView(),50);return;}
  if(h==='main')return;
  if(h==='insights')h='blog';
  const r=TITLES[h]?h:'home';
@@ -611,7 +769,7 @@ const route=()=>{
  observe();onScroll();
 };
 addEventListener('hashchange',route);
-drawPosts();route();
+drawPosts();renderHomeLatest();route();loadLive();
 
 /* forms (no server: prepare an email) */
 const bodies={};
@@ -620,15 +778,16 @@ function wire(id,prefix,subject,fields){
  f.addEventListener('submit',e=>{
   e.preventDefault();
   const v=n=>f.elements[n].value.trim();
-  for(const [n,msg] of fields){if(n==='email'?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v(n)):!v(n)){err.textContent=msg;f.elements[n].focus();return;}}
+  for(const [n,msg] of fields){const el=f.elements[n];const bad=el.type==='checkbox'?!el.checked:(n==='email'?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v(n)):(el.type==='url'?!/^https?:\/\/\S+\.\S+/.test(v(n)):!v(n)));if(bad){err.textContent=msg;el.focus();return;}}
   err.textContent='';
-  const lines=[...f.elements].filter(x=>x.name&&x.type!=='submit'&&x.type!=='button').map(x=>`${x.labels&&x.labels[0]?x.labels[0].firstChild.textContent.trim():x.name}: ${x.value.trim()||'—'}`);
+  const lines=[...f.elements].filter(x=>x.name&&x.type!=='submit'&&x.type!=='button').map(x=>x.type==='checkbox'?`[${x.checked?'x':' '}] ${x.labels[0].textContent.trim()}`:`${x.labels&&x.labels[0]?x.labels[0].firstChild.textContent.trim():x.name}: ${x.value.trim()||'—'}`);
   bodies[prefix]=lines.join('\n');
   note.hidden=false;
   const a=document.createElement('a');a.href=`mailto:info@darayat.com?subject=${encodeURIComponent(subject(v))}&body=${encodeURIComponent(bodies[prefix])}`;a.click();
  });
 }
 wire('mform','m',v=>'Membership application: '+v('type'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['aff','Please enter your university or organisation.'],['msg','Please tell us about your research interests.']]);
+wire('sform','s',v=>'Article submission: '+v('title'),[['name','Please enter your name.'],['email','Please enter the email you used for membership.'],['aff','Please enter your affiliation.'],['title','Please enter the article title.'],['words','Please enter the approximate word count.'],['abs','Please add a short abstract.'],['link','Please add a link to your manuscript (starting with https://).'],['bio','Please add a short author bio.'],['c1','Article submissions are open to DARAYAT members only.'],['c2','Please confirm the article is your original, unpublished work.'],['c3','Please agree to editorial review and revision.']]);
 wire('cform','c',v=>'Enquiry: '+v('topic'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['msg','Please write your message.']]);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(bodies[b.dataset.copy]||'');b.textContent='copied';}catch(_){b.textContent='copy not available here — please select and copy your text';}});
 }
