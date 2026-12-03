@@ -149,7 +149,7 @@ h3{font-size:20px;font-weight:600;line-height:1.3}
 .tier.pop::before{content:"";position:absolute;inset:-1px;padding:1px;background:conic-gradient(from var(--a,0deg),var(--brass),transparent 30%,transparent 70%,var(--brass));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinb 6s linear infinite;pointer-events:none}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes spinb{to{--a:360deg}}
-.tier .tag{position:absolute;top:20px;right:20px;font-size:13px;font-weight:600;background:var(--brass);color:var(--ink);padding:4px 12px;border-radius:99px}
+.tier .tag{position:absolute;top:-14px;right:24px;z-index:2;font-size:13px;font-weight:600;background:var(--brass);color:var(--ink);padding:4px 12px;border-radius:99px}
 .tier h3{font:400 32px var(--serif);margin:18px 0 8px}
 .tier .who{font-size:15px;color:var(--mute);margin-bottom:24px}.tier.pop .who{color:var(--onm)}
 .tier .fee{font:400 20px var(--serif);padding:18px 0;border-block:1px solid rgba(127,127,127,.25);margin-bottom:24px}
@@ -258,6 +258,65 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 .chk{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px}
 .chk input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--ink)}
 .lock{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);background:var(--brass);padding:5px 12px;border-radius:99px;margin-bottom:18px}
+
+
+/* ===== membership v2 ===== */
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px;margin-bottom:24px}
+.track{padding:28px 32px;border:1px solid var(--line);background:var(--white);display:flex;gap:20px;align-items:flex-start}
+.track b{display:block;font:400 24px var(--serif);margin-bottom:4px}
+.track .ico{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--sand)}
+.tiers4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;align-items:stretch}
+.tier .grade{font-size:13px;font-weight:600;color:var(--brassD)}.tier.pop .grade{color:var(--brass)}
+.tier .dur{font-size:14px;color:var(--mute);margin-top:6px}.tier.pop .dur{color:var(--onm)}
+.found{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+@media(max-width:900px){.found{grid-template-columns:1fr}}
+.idwrap{perspective:1000px;display:grid;place-items:center}
+.idcard{width:min(100%,440px);aspect-ratio:1.586;border-radius:18px;padding:26px 28px;color:var(--on);position:relative;overflow:hidden;
+ background:radial-gradient(circle at 85% 0%,rgba(201,169,110,.45),transparent 45%),linear-gradient(135deg,#132440,#0B1626 60%,#173A35);
+ box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(201,169,110,.35);transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-14deg));transition:transform .5s var(--ease);display:flex;flex-direction:column;justify-content:space-between}
+.idcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 48%,transparent 60%);transform:translateX(var(--sh,-60%));transition:transform .5s var(--ease);pointer-events:none}
+.idcard .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.idcard .brand{font-weight:600;letter-spacing:.3em;font-size:14px}
+.idcard .chip{width:42px;height:32px;border-radius:6px;background:linear-gradient(135deg,#E4D3AE,#9C7C45);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.idcard .nm{font:400 26px var(--serif)}
+.idcard .gr{font-size:13px;color:var(--brass2);margin-top:2px}
+.idcard .meta2{display:flex;gap:24px;font-size:12px;color:var(--onm)}.idcard .meta2 b{display:block;color:var(--on);font-size:13px;font-weight:600}
+.idcard .seal{position:absolute;right:22px;bottom:20px;width:64px;height:64px;border-radius:50%;border:1px dashed rgba(201,169,110,.7);display:grid;place-items:center;font:italic 400 12px var(--serif);color:var(--brass);text-align:center;line-height:1.1}
+.cap{font-size:13px;color:var(--mute);margin-top:18px;text-align:center}
+.cmp{overflow-x:auto;border:1px solid var(--line);background:var(--white)}
+.cmp table{width:100%;border-collapse:collapse;min-width:720px;font-size:15px}
+.cmp th,.cmp td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.cmp th:first-child,.cmp td:first-child{text-align:left;position:sticky;left:0;background:var(--white);font-weight:500}
+.cmp thead th{font:400 19px var(--serif);background:var(--paper)}.cmp thead th:first-child{background:var(--paper)}
+.cmp thead th.hl{background:var(--ink);color:var(--on)}
+.cmp td.hl{background:#FBF7EE}
+.yes{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brass);color:var(--ink);font-size:13px;font-weight:700}
+.no{color:#A9AFB8}
+.merit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;border-top:1px solid rgba(246,244,239,.2)}
+.merit>div{padding:32px 28px 32px 0;position:relative}
+.merit>div+div{padding-left:28px;border-left:1px solid rgba(246,244,239,.15)}
+@media(max-width:700px){.merit>div,.merit>div+div{padding:24px 0;border-left:0;border-bottom:1px solid rgba(246,244,239,.15)}}
+.merit .n{font:400 40px/1 var(--serif);color:var(--brass);margin-bottom:16px}.merit h3{margin-bottom:10px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:900px){.tool{grid-template-columns:1fr}}
+.panel{background:var(--white);border:1px solid var(--line);padding:clamp(24px,3.5vw,40px)}
+.panel h3{font:400 28px var(--serif);margin-bottom:8px}
+.inrow{display:flex;gap:10px;margin-top:20px}.inrow input{flex:1}
+.vres{margin-top:20px;padding:20px;border:1px solid var(--line);font-size:15px}
+.vres.ok{border-color:#2F7A57;background:#F1F8F4}.vres.bad{border-color:#C9C1B0;background:var(--paper)}
+.vres b{font-size:17px}
+.dir{display:grid;gap:0;margin-top:20px;max-height:420px;overflow:auto}
+.dir .mrow{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.dir .av{width:44px;height:44px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font:500 16px var(--serif);color:var(--brassD)}
+.dir .dirempty{padding:28px;text-align:center;background:var(--paper);color:var(--ink2);font-size:15px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;font:400 22px/1.35 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:400 20px var(--sans);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 56px 24px 0;color:var(--ink2)}
+.fellowx{display:grid;gap:20px}
 
 /* footer */
 footer{background:#070F1C;color:#A3AAB6;font-size:15px}
@@ -495,43 +554,113 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
 <div data-page="membership" hidden>
  <section class="phero dark"><span class="orb" aria-hidden="true"></span><div class="wrap">
   <p class="crumb"><a href="#home">Home</a> / Membership</p>
-  <h1 class="rv">Join the DARAYAT research community.</h1>
-  <p class="lead rv d1" style="margin-top:28px">Membership is open to researchers and students who want to study, write about and shape how emerging technologies are governed.</p>
+  <p class="badge rv"><i></i>Founding cohort 2026 — applications open</p>
+  <h1 class="rv d1">Join the DARAYAT research community.</h1>
+  <p class="lead rv d2" style="margin-top:28px">Open membership for students and researchers, and merit-based Fellowship for those who have shaped the field. Every member receives verifiable credentials.</p>
+  <div class="acts rv d3"><a class="btn gold" href="#apply" data-jump="apply">Apply now <span class="ar" aria-hidden="true">→</span></a><a class="btn line" href="#verify" data-jump="verify">Verify a member</a></div>
  </div></section>
- <section class="band"><div class="wrap">
-  <div class="head rv"><div><p class="kick">Choose your membership</p><h2>A place for every stage of your research.</h2></div></div>
-  <div class="tiers" id="tiers"></div>
-  <p class="m rv" style="margin-top:28px;font-size:15px">Membership fees will be announced soon. Apply now to be among the first members.</p>
+
+ <section class="band" id="grades"><div class="wrap">
+  <div class="head rv"><div><p class="kick">Membership grades</p><h2>Two routes into the community.</h2></div></div>
+  <div class="tracks rv">
+   <div class="track"><span class="ico"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#7A5C28" stroke-width="1.6" aria-hidden="true"><path d="M11 3v16M3 11h16"/></svg></span><div><b>Open membership</b><p class="m">For students and researchers. Apply, get approved, and join straight away. Renewed every year.</p></div></div>
+   <div class="track"><span class="ico"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#7A5C28" stroke-width="1.6" aria-hidden="true"><path d="m11 2 2.6 5.6 6 .7-4.5 4.1 1.2 6L11 15.4 5.7 18.4l1.2-6L2.4 8.3l6-.7z"/></svg></span><div><b>Merit-based Fellowship</b><p class="m">For distinguished researchers. Awarded after committee review. Held for life.</p></div></div>
+  </div>
+  <div class="tiers4" id="tiers"></div>
+  <p class="m rv" style="margin-top:28px;font-size:15px">Membership fees will be announced soon. Applications made now are reviewed in order of arrival.</p>
  </div></section>
- <section class="band white"><div class="wrap">
-  <p class="kick rv">How it works</p><h2 class="rv" style="max-width:760px;margin-bottom:64px">From application to collaboration.</h2>
-  <div class="steps">
-   <div class="rv"><h3>Apply</h3><p class="m">Tell us about your research interests and affiliation.</p></div>
-   <div class="rv d1"><h3>Get reviewed</h3><p class="m">Our team reviews every application to keep the community focused.</p></div>
-   <div class="rv d2"><h3>Join a research area</h3><p class="m">Connect with members working on the questions you care about.</p></div>
-   <div class="rv d3"><h3>Publish and collaborate</h3><p class="m">Write for the blog, join projects and take part in events.</p></div>
+
+ <section class="band dark"><div class="wrap found">
+  <div class="rv">
+   <p class="kick">Your credentials</p>
+   <h2>Recognised, verifiable membership.</h2>
+   <p class="lead" style="margin-top:24px">Every approved member receives a membership certificate and a digital member card with a unique member ID. Anyone — a university, employer or event organiser — can confirm your membership instantly with our online verification tool.</p>
+   <div class="rows" style="margin-top:36px">
+    <div><h3>Membership certificate</h3><p class="m">A signed certificate showing your grade and member ID.</p></div>
+    <div><h3>Digital member card</h3><p class="m">A card for your phone, profile and email signature.</p></div>
+    <div><h3>Directory listing and verification</h3><p class="m">Your name, grade and affiliation in our public member directory.</p></div>
+    <div><h3>Founding Member badge</h3><p class="m">Members approved in 2026 carry a permanent Founding Member mark.</p></div>
+   </div>
+  </div>
+  <div class="idwrap rv d2">
+   <div class="idcard" id="idcard" aria-label="Sample digital member card">
+    <div class="row"><span class="brand">DARAYAT</span><span class="chip" aria-hidden="true"></span></div>
+    <div><p class="nm">Your Name</p><p class="gr">Associate Member · Founding Member</p></div>
+    <div class="meta2"><span>Member ID<b>DRY-2026-0001</b></span><span>Member since<b>2026</b></span></div>
+    <span class="seal" aria-hidden="true">Founding<br>Member</span>
+   </div>
+   <p class="cap" style="color:var(--onm)">Sample digital member card</p>
   </div>
  </div></section>
+
+ <section class="band"><div class="wrap">
+  <div class="head rv"><div><p class="kick">Compare benefits</p><h2>What each grade includes.</h2></div></div>
+  <div class="cmp rv" id="cmp" tabindex="0" aria-label="Benefits by membership grade"></div>
+ </div></section>
+
+ <section class="band teal"><div class="wrap">
+  <p class="kick rv">Fellowship by merit</p>
+  <h2 class="rv" style="max-width:820px;margin-bottom:24px">How Fellows are selected.</h2>
+  <p class="lead rv d1" style="margin-bottom:56px">Fellowship recognises researchers whose work has significantly advanced responsible technology, governance or sustainability. Every application is assessed on its merits by an independent committee.</p>
+  <div class="merit">
+   <div class="rv"><p class="n">01</p><h3>Application or nomination</h3><p class="m">Apply yourself, or be nominated by a member, with a CV and research profile.</p></div>
+   <div class="rv d1"><p class="n">02</p><h3>Eligibility screening</h3><p class="m">We check qualifications, experience and the completeness of the application.</p></div>
+   <div class="rv d2"><p class="n">03</p><h3>Committee evaluation</h3><p class="m">The Fellowship Committee assesses research record, impact and contribution.</p></div>
+   <div class="rv d3"><p class="n">04</p><h3>Decision and conferment</h3><p class="m">Successful Fellows receive their certificate, card and a reference letter.</p></div>
+  </div>
+ </div></section>
+
+ <section class="band white" id="verify"><div class="wrap">
+  <div class="head rv"><div><p class="kick">Member services</p><h2>Verify a member. Find a member.</h2></div></div>
+  <div class="tool">
+   <form class="panel rv" id="vform" novalidate>
+    <h3>Verify membership</h3>
+    <p class="m">Enter a member ID exactly as it appears on the certificate or card.</p>
+    <div class="inrow"><label for="vid" style="position:absolute;left:-9999px">Member ID</label><input id="vid" placeholder="DRY-2026-0001" autocomplete="off"><button class="btn ink" type="submit">Verify</button></div>
+    <div id="vres" aria-live="polite"></div>
+   </form>
+   <div class="panel rv d2">
+    <h3>Member directory</h3>
+    <p class="m">Search approved members by name, affiliation or research area.</p>
+    <div class="inrow"><label for="dq" style="position:absolute;left:-9999px">Search members</label><input id="dq" type="search" placeholder="Search members" autocomplete="off"><select id="dg" aria-label="Filter by grade" style="flex:0 0 170px"><option value="">All grades</option></select></div>
+    <div class="dir" id="dir"></div>
+   </div>
+  </div>
+ </div></section>
+
  <section class="band" id="apply"><div class="wrap g2">
-  <div class="rv"><p class="kick">Apply now</p><h2>Membership application</h2><p class="lead" style="margin-top:24px">Complete the form and we'll be in touch about the next steps.</p></div>
+  <div class="rv"><p class="kick">Apply now</p><h2>Membership application</h2><p class="lead" style="margin-top:24px">Choose your grade and tell us about your work. We'll reply by email with the next steps.</p>
+   <p class="m" style="margin-top:24px">Distinguished Fellowship is by invitation only. To suggest a candidate, <a class="more" href="#contact">contact us</a>.</p></div>
   <form id="mform" class="rv d2" novalidate>
    <div class="f2">
     <label for="m-name">Full name<input id="m-name" name="name" autocomplete="name" required></label>
     <label for="m-email">Email<input id="m-email" name="email" type="email" autocomplete="email" required></label>
    </div>
    <div class="f2">
-    <label for="m-type">Membership type<select id="m-type" name="type"><option>Student Member</option><option>Researcher Member</option><option>Institutional Partner</option></select></label>
+    <label for="m-type">Membership grade<select id="m-type" name="type"><option>Student Member</option><option selected>Associate Member</option><option>Fellow</option><option>Institutional Partner</option></select></label>
     <label for="m-aff">University or organisation<input id="m-aff" name="aff" autocomplete="organization" required></label>
    </div>
    <div class="f2">
     <label for="m-area">Main research area<select id="m-area" name="area"><option>Digital Technology &amp; Policy</option><option>Public Health &amp; Society</option><option>Climate &amp; Sustainability</option><option>More than one</option></select></label>
     <label for="m-orcid">ORCID iD (optional)<input id="m-orcid" name="orcid" placeholder="0000-0000-0000-0000"></label>
    </div>
-   <label for="m-msg">Your research interests<textarea id="m-msg" name="msg" required></textarea></label>
+   <div class="fellowx" id="fellowx" hidden>
+    <div class="f2">
+     <label for="m-qual">Highest qualification<input id="m-qual" name="qual"></label>
+     <label for="m-yrs">Years of research experience<input id="m-yrs" name="yrs" inputmode="numeric"></label>
+    </div>
+    <label for="m-cv">Link to your CV or research profile<input id="m-cv" name="cv" type="url" placeholder="Google Scholar, ORCID or a CV link"></label>
+   </div>
+   <label for="m-msg"><span id="m-msg-l">Your research interests</span><textarea id="m-msg" name="msg" required></textarea></label>
    <p class="err" id="merr" role="alert"></p>
    <div><button class="btn ink" type="submit">Prepare application <span class="ar" aria-hidden="true">→</span></button></div>
    <div class="note" id="mnote" hidden>Your email app should open with your application ready to send to <b>info@darayat.com</b>. If it doesn't, <button type="button" class="linkbtn" data-copy="m">copy your application</button> and email it to us.</div>
   </form>
+ </div></section>
+
+ <section class="band white"><div class="wrap g2">
+  <div class="rv"><p class="kick">Questions</p><h2>Frequently asked questions</h2><p class="lead" style="margin-top:24px">Can't find your answer? <a class="more" href="#contact">Ask us →</a></p></div>
+  <div class="faq rv d2" id="faq"></div>
  </div></section>
 </div>
 
@@ -619,9 +748,21 @@ const DOES=[['Research together','Join working groups in each research area and 
 const DISC=[['Law','Regulatory design, rights and accountability.'],['Computer science','How the technology actually works — and fails.'],['Security studies','Strategic stability, conflict and resilience.'],['Ethics','Human dignity, fairness and responsibility.'],['Public policy','Turning evidence into workable decisions.'],['Sustainability science','Ecological limits and the SDGs.']];
 
 const TIERS=[
- {n:'Student Member',who:'For undergraduate, master’s and doctoral students.',b:['Membership certificate','Access to seminars and workshops','Mentoring from experienced researchers','Opportunities to write for the blog','Student working groups']},
- {n:'Researcher Member',who:'For academics, independent researchers and professionals.',pop:1,b:['Everything in Student membership','Publish analysis on the DARAYAT Blog','Join and lead research working groups','Collaborate on community research projects','Speak at DARAYAT events']},
- {n:'Institutional Partner',who:'For universities, institutes and organisations.',b:['Membership for your team','Joint research and events','Co-branded policy publications','Student engagement programmes','Dedicated partnership contact']}];
+ {n:'Student Member',g:'Open membership',who:'Undergraduate, master’s and doctoral students.',dur:'Annual, renewable',b:['Certificate and digital member card','Seminars, workshops and reading groups','Mentoring from Fellows','Write for The DARAYAT Review']},
+ {n:'Associate Member',g:'Open membership',who:'Academics, independent researchers and professionals.',dur:'Annual, renewable',pop:1,b:['Everything in Student membership','Join research working groups','Collaborate on community projects','Speak at DARAYAT events']},
+ {n:'Fellow',g:'Merit-based',who:'Distinguished researchers with a significant record of contribution.',dur:'Lifetime',b:['Fellow certificate and card','Featured profile on our website','Reference letter on request','Lead working groups and projects']},
+ {n:'Institutional Partner',g:'For organisations',who:'Universities, institutes and organisations.',dur:'Annual, renewable',b:['Memberships for your team','Joint research and events','Co-branded policy publications','Dedicated partnership contact']}];
+const BEN=[['Membership certificate',[1,1,1,1]],['Digital member card with member ID',[1,1,1,0]],['Listing in the member directory',[1,1,1,1]],['Online membership verification',[1,1,1,1]],['Seminars, workshops and reading groups',[1,1,1,1]],['Write for The DARAYAT Review',[1,1,1,0]],['Mentoring from Fellows',[1,0,0,0]],['Join research working groups',[0,1,1,1]],['Speak at DARAYAT events',[0,1,1,0]],['Lead working groups and projects',[0,0,1,0]],['Featured profile on the website',[0,0,1,0]],['Reference letter on request',[0,0,1,0]],['Co-branded publications and joint events',[0,0,0,1]],['Founding Member badge (approved in 2026)',[1,1,1,1]],['Duration',['1 year','1 year','Lifetime','1 year']]];
+const MEMBERS=[ /* add approved members here: {id:'DRY-2026-0001',name:'',grade:'Associate Member',aff:'',area:'',since:'2026',status:'Active',founding:true} */ ];
+const FAQ=[
+ ['Who can join DARAYAT?','Students, researchers, academics and professionals interested in how emerging technologies are governed. Student and Associate membership are open to anyone who meets the description; Fellowship is merit-based.'],
+ ['How much does membership cost?','Fees will be announced soon. You can apply now, and we will confirm the fee before your membership is activated.'],
+ ['How long does membership last?','Student, Associate and Institutional memberships last one year and can be renewed. Fellowship is held for life.'],
+ ['How are Fellows selected?','Applications and nominations are screened for eligibility and then assessed by the Fellowship Committee on research record, impact and contribution.'],
+ ['Can I move from Associate Member to Fellow?','Yes. Associate Members can apply for Fellowship at any time once they meet the criteria.'],
+ ['How can someone check that I am a member?','They can enter your member ID in the verification tool on this page, which confirms your name, grade and status.'],
+ ['Can students publish in The DARAYAT Review?','Yes. Student Members can submit articles, which go through the same editorial review as all submissions.'],
+ ['What is the Founding Member badge?','Members approved during 2026 are recognised as Founding Members. The mark appears on their certificate, card and directory listing permanently.']];
 
 const POSTS=[
  {t:'The Rise of AI Agents: Why the Next Digital Revolution Won’t Be About Chatbots',d:'21 June 2026',tag:'Digital technology',img:'2026/06/aiagent-768x512.png',bg:'#0B1626',x:'After the chatbot era, AI systems that plan and act on our behalf raise new questions about control and accountability.',u:'https://darayat.com/the-rise-of-ai-agents-why-the-next-digital-revolution-wont-be-about-chatbots/'},
@@ -637,8 +778,29 @@ $('#focusCards').innerHTML=AREAS.map(cardHTML).join('');
 $('#focusCards2').innerHTML=AREAS.map(cardHTML).join('');
 $('#does').innerHTML=DOES.map((d,i)=>`<div class="rv d${i+1}"><p class="n">0${i+1}</p><h3>${esc(d[0])}</h3><p class="m">${esc(d[1])}</p></div>`).join('');
 $('#disc').innerHTML=DISC.map(d=>`<div><h3>${esc(d[0])}</h3><p class="m">${esc(d[1])}</p></div>`).join('');
-$('#tiers').innerHTML=TIERS.map((t,i)=>`<div class="tier rv d${i+1}${t.pop?' pop':''}">${t.pop?'<span class="tag">Most popular</span>':''}<h3>${esc(t.n)}</h3><p class="who">${esc(t.who)}</p><p class="fee">Fee to be announced</p><ul>${t.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${t.pop?'gold':'ink'}" href="#apply" data-tier="${esc(t.n)}">Apply as ${esc(t.n.split(' ')[0].toLowerCase()==='institutional'?'a partner':'a '+t.n.split(' ')[0].toLowerCase())} <span class="ar" aria-hidden="true">→</span></a></div>`).join('');
-$('#tiers').addEventListener('click',e=>{const a=e.target.closest('[data-tier]');if(!a)return;e.preventDefault();$('#m-type').value=a.dataset.tier;$('#apply').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>$('#m-name').focus({preventScroll:true}),RM?0:600);});
+$('#tiers').innerHTML=TIERS.map((t,i)=>`<div class="tier rv d${i+1}${t.pop?' pop':''}">${t.pop?'<span class="tag">Most popular</span>':''}<p class="grade">${esc(t.g)}</p><h3>${esc(t.n)}</h3><p class="who">${esc(t.who)}</p><p class="fee">Fee to be announced<span class="dur" style="display:block">${esc(t.dur)}</span></p><ul>${t.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${t.pop?'gold':'ink'}" href="#apply" data-tier="${esc(t.n)}">Apply ${t.n==='Fellow'?'for Fellowship':'now'} <span class="ar" aria-hidden="true">→</span></a></div>`).join('');
+$('#tiers').addEventListener('click',e=>{const a=e.target.closest('[data-tier]');if(!a)return;e.preventDefault();$('#m-type').value=a.dataset.tier;fellowToggle();$('#apply').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>$('#m-name').focus({preventScroll:true}),RM?0:600);});
+$('#cmp').innerHTML=`<table><thead><tr><th scope="col">Benefit</th>${TIERS.map(t=>`<th scope="col"${t.pop?' class="hl"':''}>${esc(t.n)}</th>`).join('')}</tr></thead><tbody>${BEN.map(([b,v])=>`<tr><td>${esc(b)}</td>${v.map((x,i)=>`<td${TIERS[i].pop?' class="hl"':''}>${x===1?'<span class="yes" aria-label="Included">✓</span>':x===0?'<span class="no" aria-label="Not included">—</span>':esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+$('#faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+/* verification + directory */
+const normId=x=>String(x||'').toUpperCase().replace(/\s+/g,'');
+$('#vform').addEventListener('submit',e=>{e.preventDefault();const id=normId($('#vid').value),r=$('#vres');
+ if(!/^DRY-\d{4}-\d{4}$/.test(id)){r.className='vres bad';r.textContent='Please enter a member ID in the format DRY-2026-0001.';return;}
+ const m=MEMBERS.find(x=>normId(x.id)===id);
+ if(!m){r.className='vres bad';r.innerHTML=`<b>No member found with ID ${esc(id)}.</b><br>Check the ID and try again, or contact us to confirm a membership.`;return;}
+ r.className='vres ok';r.innerHTML=`<b>✓ Verified member</b><br>${esc(m.name)} — ${esc(m.grade)}${m.founding?' · Founding Member':''}<br>${esc(m.aff||'')}<br>Member since ${esc(m.since)} · Status: ${esc(m.status||'Active')}`;});
+[...new Set(MEMBERS.map(m=>m.grade))].forEach(g=>{const o=document.createElement('option');o.textContent=g;$('#dg').appendChild(o);});
+const drawDir=()=>{const t=$('#dq').value.trim().toLowerCase(),g=$('#dg').value;
+ const list=MEMBERS.filter(m=>(!g||m.grade===g)&&(!t||(m.name+' '+(m.aff||'')+' '+(m.area||'')).toLowerCase().includes(t)));
+ $('#dir').innerHTML=!MEMBERS.length?'<div class="dirempty">Our founding members will appear here as applications are approved.<br><a class="more" href="#apply" data-jump="apply" style="margin-top:10px">Be one of the first →</a></div>'
+  :!list.length?'<div class="dirempty">No members match your search.</div>'
+  :list.map(m=>`<div class="mrow"><span class="av" aria-hidden="true">${esc(m.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><div><b>${esc(m.name)}</b><p class="m" style="font-size:14px">${esc(m.grade)}${m.founding?' · Founding Member':''}${m.aff?' · '+esc(m.aff):''}</p></div></div>`).join('');};
+$('#dq').addEventListener('input',drawDir);$('#dg').addEventListener('change',drawDir);drawDir();
+/* Fellow-only fields */
+function fellowToggle(){const f=$('#m-type').value==='Fellow';$('#fellowx').hidden=!f;$('#m-msg-l').textContent=f?'Summary of your research contributions':($('#m-type').value==='Institutional Partner'?'How would you like to partner with us?':'Your research interests');}
+$('#m-type').addEventListener('change',fellowToggle);
+/* member card tilt */
+const card=$('#idcard');if(card&&!RM){card.parentElement.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty('--ry',(x*22)+'deg');card.style.setProperty('--rx',(-y*16)+'deg');card.style.setProperty('--sh',(x*120)+'%');});card.parentElement.addEventListener('pointerleave',()=>{card.style.removeProperty('--ry');card.style.removeProperty('--rx');card.style.removeProperty('--sh');});}
 
 /* ===== blog: live WordPress posts (falls back to the built-in list) ===== */
 const txt=h=>{const d=new DOMParser().parseFromString(String(h||''),'text/html');return (d.body.textContent||'').replace(/\s+/g,' ').trim();};
@@ -758,6 +920,7 @@ menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.set
 const route=()=>{
  let h=(location.hash||'#home').slice(1);
  if(h==='apply'){location.hash='membership';setTimeout(()=>$('#apply').scrollIntoView(),50);return;}
+ if(h==='verify'){location.hash='membership';setTimeout(()=>$('#verify').scrollIntoView(),50);return;}
  if(h==='submit'){location.hash='blog';setTimeout(()=>$('#submit').scrollIntoView(),50);return;}
  if(h==='main')return;
  if(h==='insights')h='blog';
@@ -778,15 +941,15 @@ function wire(id,prefix,subject,fields){
  f.addEventListener('submit',e=>{
   e.preventDefault();
   const v=n=>f.elements[n].value.trim();
-  for(const [n,msg] of fields){const el=f.elements[n];const bad=el.type==='checkbox'?!el.checked:(n==='email'?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v(n)):(el.type==='url'?!/^https?:\/\/\S+\.\S+/.test(v(n)):!v(n)));if(bad){err.textContent=msg;el.focus();return;}}
+  for(const [n,msg] of fields){const el=f.elements[n];if(el.closest('[hidden]'))continue;const bad=el.type==='checkbox'?!el.checked:(n==='email'?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v(n)):(el.type==='url'?!/^https?:\/\/\S+\.\S+/.test(v(n)):!v(n)));if(bad){err.textContent=msg;el.focus();return;}}
   err.textContent='';
-  const lines=[...f.elements].filter(x=>x.name&&x.type!=='submit'&&x.type!=='button').map(x=>x.type==='checkbox'?`[${x.checked?'x':' '}] ${x.labels[0].textContent.trim()}`:`${x.labels&&x.labels[0]?x.labels[0].firstChild.textContent.trim():x.name}: ${x.value.trim()||'—'}`);
+  const lines=[...f.elements].filter(x=>x.name&&x.type!=='submit'&&x.type!=='button'&&!x.closest('[hidden]')).map(x=>x.type==='checkbox'?`[${x.checked?'x':' '}] ${x.labels[0].textContent.trim()}`:`${x.labels&&x.labels[0]?x.labels[0].firstChild.textContent.trim()||x.labels[0].textContent.trim():x.name}: ${x.value.trim()||'—'}`);
   bodies[prefix]=lines.join('\n');
   note.hidden=false;
   const a=document.createElement('a');a.href=`mailto:info@darayat.com?subject=${encodeURIComponent(subject(v))}&body=${encodeURIComponent(bodies[prefix])}`;a.click();
  });
 }
-wire('mform','m',v=>'Membership application: '+v('type'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['aff','Please enter your university or organisation.'],['msg','Please tell us about your research interests.']]);
+wire('mform','m',v=>'Membership application: '+v('type'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['aff','Please enter your university or organisation.'],['qual','Please enter your highest qualification.'],['yrs','Please enter your years of research experience.'],['cv','Please add a link to your CV or research profile (starting with https://).'],['msg','Please complete the last field.']]);
 wire('sform','s',v=>'Article submission: '+v('title'),[['name','Please enter your name.'],['email','Please enter the email you used for membership.'],['aff','Please enter your affiliation.'],['title','Please enter the article title.'],['words','Please enter the approximate word count.'],['abs','Please add a short abstract.'],['link','Please add a link to your manuscript (starting with https://).'],['bio','Please add a short author bio.'],['c1','Article submissions are open to DARAYAT members only.'],['c2','Please confirm the article is your original, unpublished work.'],['c3','Please agree to editorial review and revision.']]);
 wire('cform','c',v=>'Enquiry: '+v('topic'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['msg','Please write your message.']]);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(bodies[b.dataset.copy]||'');b.textContent='copied';}catch(_){b.textContent='copy not available here — please select and copy your text';}});
