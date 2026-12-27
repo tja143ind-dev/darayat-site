@@ -62,7 +62,7 @@ h3{font-size:20px;font-weight:600;line-height:1.3}
 .nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .nav a:hover{color:#fff}.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}.nav a.on{color:#fff}
 .menu{display:none;background:none;border:1px solid rgba(246,244,239,.3);color:var(--on);width:48px;height:48px;cursor:pointer;place-items:center}
-@media(max-width:1020px){
+@media(max-width:1120px){
  .menu{display:grid}.top .cta{display:none}
  .nav{position:fixed;inset:80px 0 auto 0;flex-direction:column;align-items:stretch;background:var(--ink);padding:12px clamp(20px,4vw,40px) 28px;border-bottom:1px solid rgba(246,244,239,.15);transform:translateY(-10px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
  .nav.open{transform:none;opacity:1;visibility:visible}
@@ -318,6 +318,51 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 .faq details p{padding:0 56px 24px 0;color:var(--ink2)}
 .fellowx{display:grid;gap:20px}
 
+/* awards */
+.aw-hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 80% 20%,#2A2414 0%,var(--ink) 65%)}
+.medal{position:absolute;right:max(4vw,16px);top:50%;transform:translateY(-50%);width:min(36vw,420px);aspect-ratio:1;pointer-events:none;opacity:.95}
+@media(max-width:900px){.medal{position:relative;right:auto;top:auto;transform:none;width:220px;margin:0 0 24px}}
+.medal .rays{transform-origin:50% 50%;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.awst{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 18px;border:1px solid rgba(201,169,110,.45);border-radius:99px;font-size:15px;color:var(--brass2);background:rgba(11,22,38,.55);margin-bottom:28px}
+.awst b{color:#fff;font-weight:600}
+.cd{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.cd div{min-width:92px;padding:16px 14px;border:1px solid rgba(246,244,239,.15);text-align:center}
+.cd b{display:block;font:400 40px/1 var(--serif);color:var(--brass)}
+.cd span{font-size:13px;color:var(--onm)}
+.tline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;position:relative}
+.tline>div{position:relative;padding:44px 20px 0 0}
+.tline>div::before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:var(--line)}
+.tline>div::after{content:"";position:absolute;left:0;top:8px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:2px solid var(--brassD)}
+.tline>div.now::after{background:var(--brass);border-color:var(--brass);box-shadow:0 0 0 6px rgba(201,169,110,.25)}
+.tline>div.done::after{background:var(--brassD)}
+.tline small{display:block;font-size:13px;font-weight:600;color:var(--brassD);margin-bottom:6px}
+.tline h3{font:400 22px var(--serif);margin-bottom:6px}
+.awf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.awf button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--white);border-radius:99px;font:500 15px var(--sans);color:var(--ink);cursor:pointer}
+.awf button[aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.awc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.acat{position:relative;display:flex;flex-direction:column;gap:14px;padding:32px 28px;background:var(--white);border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.acat:hover{transform:translateY(-5px);box-shadow:0 28px 56px -30px rgba(11,22,38,.45)}
+.acat .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#E4D3AE,#B8955A);color:var(--ink)}
+.acat h3{font:400 25px/1.2 var(--serif)}
+.acat .elig{font-size:15px;color:var(--ink2);flex:1}
+.acat .for{display:flex;flex-wrap:wrap;gap:6px}
+.acat .for span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--sand);color:var(--ink)}
+.acat a{font-weight:600;font-size:15px}
+.rub{display:grid;gap:22px}
+.rub .rw{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:8px 16px;align-items:center}
+.rub .rw p{font-size:15px;color:var(--onm);grid-column:1/-1;margin-top:-4px}
+.rub .bar{grid-column:1/-1;height:6px;background:rgba(246,244,239,.12);border-radius:3px;overflow:hidden}
+.rub .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brass),var(--brass2));width:0;transition:width 1.4s var(--ease)}
+.rub .rv.in .bar i{width:var(--w)}
+.rub b{font:400 30px var(--serif);color:var(--brass);text-align:right}
+.rub h3{font-size:18px}
+.hoh{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.hoh .aw{padding:28px;background:var(--white);border:1px solid var(--line)}
+.wc{font-size:13px;color:var(--mute);text-align:right;margin-top:-12px}
+.wc.over{color:#A3261B;font-weight:600}
+.sect-h{font:400 24px var(--serif);margin:8px 0 -4px;padding-top:16px;border-top:1px solid var(--line)}
 /* fees */
 .curbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
 .cur{display:inline-flex;border:1px solid var(--ink);border-radius:99px;padding:3px}
@@ -362,6 +407,7 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
    <a href="#focus-areas" data-r="focus-areas digital-policy public-health climate">Research Areas</a>
    <a href="#blog" data-r="blog">Blog</a>
    <a href="#membership" data-r="membership">Membership</a>
+   <a href="#awards" data-r="awards">Awards</a>
    <a href="#contact" data-r="contact">Contact</a>
   </nav>
   <a class="btn gold cta" href="#membership">Become a member <span class="ar" aria-hidden="true">→</span></a>
@@ -424,6 +470,19 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
    <p class="kick rv">What members do</p>
    <h2 class="rv" style="max-width:800px;margin-bottom:64px">Research, publish, collaborate — together.</h2>
    <div class="ruled" id="does"></div>
+  </div>
+ </section>
+
+ <section class="band aw-hero dark">
+  <div class="wrap g2" style="align-items:center">
+   <div class="rv">
+    <p class="kick">DARAYAT Research Awards</p>
+    <h2><span class="aw-year"></span> Research Awards</h2>
+    <p class="lead" style="margin-top:20px">Recognising faculty, researchers and students whose work advances responsible technology, governance and sustainability. Nomination is free and open to members and non-members alike.</p>
+    <p class="awst aw-status" style="margin-top:28px"></p>
+    <div class="acts"><a class="btn gold" href="#nominate">Nominate now <span class="ar" aria-hidden="true">→</span></a><a class="btn line" href="#awards">View award categories</a></div>
+   </div>
+   <ul class="rv d2" id="awHomeList" style="list-style:none;margin:0;padding:0"></ul>
   </div>
  </section>
 
@@ -682,6 +741,135 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
  </div></section>
 </div>
 
+<!-- ================= AWARDS ================= -->
+<div data-page="awards" hidden>
+ <section class="phero aw-hero dark"><div class="wrap">
+  <svg class="medal" viewBox="0 0 400 400" aria-hidden="true">
+   <g class="rays" stroke="#C9A96E" stroke-opacity=".35">
+    <line x1="200" y1="8" x2="200" y2="60"/><line x1="200" y1="340" x2="200" y2="392"/><line x1="8" y1="200" x2="60" y2="200"/><line x1="340" y1="200" x2="392" y2="200"/>
+    <line x1="64" y1="64" x2="101" y2="101"/><line x1="299" y1="299" x2="336" y2="336"/><line x1="336" y1="64" x2="299" y2="101"/><line x1="101" y1="299" x2="64" y2="336"/>
+   </g>
+   <circle cx="200" cy="200" r="130" fill="none" stroke="#C9A96E" stroke-opacity=".5"/>
+   <circle cx="200" cy="200" r="112" fill="url(#mg)"/>
+   <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1E3BF"/><stop offset=".55" stop-color="#C9A96E"/><stop offset="1" stop-color="#8E6C35"/></linearGradient></defs>
+   <circle cx="200" cy="200" r="92" fill="none" stroke="#0B1626" stroke-opacity=".35" stroke-dasharray="2 6"/>
+   <path d="m200 140 15 31 34 5-25 24 6 34-30-16-30 16 6-34-25-24 34-5z" fill="#0B1626" fill-opacity=".85"/>
+   <text x="200" y="282" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="20" fill="#0B1626" class="aw-year-svg"></text>
+  </svg>
+  <p class="crumb"><a href="#home">Home</a> / Research Awards</p>
+  <p class="awst aw-status rv"></p>
+  <h1 class="rv d1" style="max-width:760px">DARAYAT Research Awards <span class="aw-year"></span></h1>
+  <p class="lead rv d2" style="margin-top:28px;max-width:640px">Honouring faculty, researchers and students whose work advances responsible technology, good governance and sustainable development. Every nomination is reviewed by an independent jury against published criteria.</p>
+  <div class="acts rv d3"><a class="btn gold" href="#nominate" data-jump="nominate">Submit a nomination <span class="ar" aria-hidden="true">→</span></a><a class="btn line" href="#aw-verify" data-jump="aw-verify">Verify an award</a></div>
+  <div class="cd rv d3" id="awCountdown" aria-live="polite"></div>
+ </div></section>
+
+ <section class="band white"><div class="wrap">
+  <div class="head rv"><div><p class="kick">Award cycle <span class="aw-year"></span></p><h2>Key dates</h2></div></div>
+  <div class="tline rv" id="awTimeline"></div>
+  <p class="m rv" style="margin-top:36px;font-size:15px">All dates are final for this cycle. Any change will be announced on this page and emailed to every nominator.</p>
+ </div></section>
+
+ <section class="band" id="aw-cats"><div class="wrap">
+  <div class="head rv"><div><p class="kick">Award categories</p><h2>Eight awards, three communities.</h2></div></div>
+  <div class="awf rv" id="awFilter" role="group" aria-label="Show awards for"></div>
+  <div class="awc" id="awCats"></div>
+ </div></section>
+
+ <section class="band teal"><div class="wrap">
+  <p class="kick rv">How it works</p>
+  <h2 class="rv" style="max-width:820px;margin-bottom:56px">From nomination to recognition.</h2>
+  <div class="merit" id="awSteps"></div>
+ </div></section>
+
+ <section class="band dark"><div class="wrap g2">
+  <div class="rv"><p class="kick">Evaluation criteria</p><h2>Judged on merit, scored in the open.</h2>
+   <p class="lead" style="margin-top:24px">Every jury member scores each nomination out of 100 using the same published weights. The final score is the average of all jury scores.</p></div>
+  <div class="rub" id="awRubric"></div>
+ </div></section>
+
+ <section class="band white"><div class="wrap g2">
+  <div class="rv"><p class="kick">Recognition</p><h2>What awardees receive.</h2></div>
+  <div class="rows rv d2">
+   <div><h3>Award certificate with verification ID</h3><p class="m">A digital certificate carrying a unique ID (for example DRY-AW-2027-0001) that anyone can check on this page.</p></div>
+   <div><h3>Digital award badge</h3><p class="m">For your email signature, website and professional profiles.</p></div>
+   <div><h3>Hall of Honour listing</h3><p class="m">A permanent profile with your citation on the DARAYAT website.</p></div>
+   <div><h3>Feature in The DARAYAT Review</h3><p class="m">An interview or article about your work in our publication.</p></div>
+   <div><h3>Invitation to the online ceremony</h3><p class="m">Receive your award and present your work to the community.</p></div>
+  </div>
+ </div></section>
+
+ <section class="band"><div class="wrap g2">
+  <div class="rv"><p class="kick">Integrity</p><h2>Our commitments.</h2><p class="lead" style="margin-top:24px">An award only has value if people trust how it was given.</p></div>
+  <div class="ruled rv d2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+   <div><p class="n">01</p><h3>No fees, ever</h3><p class="m">Nominating is free, and awardees never pay to receive an award.</p></div>
+   <div><p class="n">02</p><h3>Independent jury</h3><p class="m">At least two jury members score every nomination; jurors declare conflicts of interest and step aside where they have one.</p></div>
+   <div><p class="n">03</p><h3>Open to all</h3><p class="m">Membership is not required, and members gain no advantage.</p></div>
+   <div><p class="n">04</p><h3>Published results</h3><p class="m">Awardees, citations and the jury are published with the results.</p></div>
+  </div>
+ </div></section>
+
+ <section class="band white" id="nominate"><div class="wrap g2">
+  <div class="rv"><p class="kick">Nominate</p><h2>Nomination form</h2>
+   <p class="lead" style="margin-top:24px">Nominate a colleague, a student — or yourself. One nomination per category per nominee, and up to two categories per nominee in a cycle.</p>
+   <p class="m" style="margin-top:20px" id="awFormNote"></p></div>
+  <form id="aform" class="rv d2" novalidate>
+   <label for="a-cat">Award category<select id="a-cat" name="cat"></select></label>
+   <p class="feeline" id="a-elig"></p>
+   <p class="sect-h">Nominee</p>
+   <div class="f2">
+    <label for="a-name">Nominee's full name<input id="a-name" name="name" required></label>
+    <label for="a-email">Nominee's email<input id="a-email" name="email" type="email" required></label>
+   </div>
+   <div class="f2">
+    <label for="a-desig">Designation<input id="a-desig" name="desig" placeholder="e.g. Associate Professor" required></label>
+    <label for="a-aff">Institution or organisation<input id="a-aff" name="aff" required></label>
+   </div>
+   <div class="f2">
+    <label for="a-country">Country<input id="a-country" name="country" required></label>
+    <label for="a-stage">Career stage<select id="a-stage" name="stage"><option>Doctoral scholar</option><option>Early career (up to 8 years after doctorate)</option><option selected>Mid career</option><option>Senior (10+ years after doctorate)</option></select></label>
+   </div>
+   <label for="a-profile">Research profile link<input id="a-profile" name="profile" type="url" placeholder="Google Scholar, ORCID or personal website" required></label>
+   <label for="a-cv">Link to CV and evidence<input id="a-cv" name="cv" type="url" placeholder="Google Drive or OneDrive link with view access" required></label>
+   <label for="a-stmt">Why this nominee deserves the award (up to 300 words)<textarea id="a-stmt" name="stmt" required></textarea></label>
+   <p class="wc" id="a-wc">0 / 300 words</p>
+   <label class="chk"><input type="checkbox" name="self" id="a-self"> This is a self-nomination.</label>
+   <div id="a-nominator">
+    <p class="sect-h">Nominator</p>
+    <div class="f2">
+     <label for="a-nname">Your full name<input id="a-nname" name="nname" required></label>
+     <label for="a-nemail">Your email<input id="a-nemail" name="nemail" type="email" required></label>
+    </div>
+    <label for="a-rel">Your relationship to the nominee<input id="a-rel" name="rel" placeholder="e.g. Colleague, PhD supervisor" required></label>
+    <label class="chk"><input type="checkbox" name="consent"> The nominee knows about and agrees to this nomination.</label>
+   </div>
+   <label class="chk"><input type="checkbox" name="d1"> The information provided is accurate to the best of my knowledge.</label>
+   <label class="chk"><input type="checkbox" name="d2"> I accept that the jury's decision is final.</label>
+   <p class="err" id="aerr" role="alert"></p>
+   <div><button class="btn ink" type="submit">Prepare nomination <span class="ar" aria-hidden="true">→</span></button></div>
+   <div class="note" id="anote" hidden>Your email app should open with the nomination ready to send to <b>info@darayat.com</b>. If it doesn't, <button type="button" class="linkbtn" data-copy="a">copy the nomination</button> and email it to us. We acknowledge every nomination by email.</div>
+  </form>
+ </div></section>
+
+ <section class="band" id="aw-verify"><div class="wrap">
+  <div class="head rv"><div><p class="kick">Hall of Honour</p><h2>Awardees and verification</h2></div></div>
+  <div class="tool">
+   <div class="panel rv"><h3>Hall of Honour</h3><p class="m">Every DARAYAT awardee, with their citation.</p><div class="dir" id="hoh"></div></div>
+   <form class="panel rv d2" id="avform" novalidate>
+    <h3>Verify an award certificate</h3>
+    <p class="m">Enter the certificate ID exactly as printed on the certificate.</p>
+    <div class="inrow"><label for="avid" style="position:absolute;left:-9999px">Certificate ID</label><input id="avid" placeholder="DRY-AW-2027-0001" autocomplete="off"><button class="btn ink" type="submit">Verify</button></div>
+    <div id="avres" aria-live="polite"></div>
+   </form>
+  </div>
+ </div></section>
+
+ <section class="band white"><div class="wrap g2">
+  <div class="rv"><p class="kick">Questions</p><h2>Awards FAQ</h2><p class="lead" style="margin-top:24px">Still unsure? <a class="more" href="#contact">Contact us →</a></p></div>
+  <div class="faq rv d2" id="awFaq"></div>
+ </div></section>
+</div>
+
 <!-- ================= CONTACT ================= -->
 <div data-page="contact" hidden>
  <section class="phero dark"><span class="orb" aria-hidden="true"></span><div class="wrap">
@@ -716,7 +904,7 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
    <a class="logo" href="#home" aria-label="DARAYAT home"><img class="lg" src="https://darayat.com/wp-content/uploads/2026/02/blackbg-Photoroom-300x97.png" width="300" height="97" alt="DARAYAT" style="height:58px"></a>
    <p style="margin-top:20px;max-width:340px">An independent research and policy community at the intersection of governance, ethics, innovation and sustainable development.</p>
   </div>
-  <div><h4>Community</h4><ul><li><a href="#membership">Membership</a></li><li><a href="#blog">Blog</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  <div><h4>Community</h4><ul><li><a href="#membership">Membership</a></li><li><a href="#awards">Research Awards</a></li><li><a href="#blog">Blog</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
   <div><h4>Research areas</h4><ul><li><a href="#digital-policy">Digital Technology &amp; Policy</a></li><li><a href="#public-health">Public Health &amp; Society</a></li><li><a href="#climate">Climate &amp; Sustainability</a></li></ul></div>
   <div><h4>Contact</h4><ul><li><a href="mailto:info@darayat.com">info@darayat.com</a></li><li><a href="tel:+44234500000">+44 234 500 000</a></li><li>Grays, RM16 6BG, UK</li></ul></div>
  </div>
@@ -923,6 +1111,79 @@ AREAS.forEach((a,i)=>{
  </div></section>`;
 });
 
+/* ===== Research Awards — all dates come from AW and appear identically everywhere ===== */
+const AW={year:2027,open:[2027,1,1],close:[2027,3,31],review:'April – May 2027',results:[2027,6,15],ceremony:'July 2027, online',maxWords:300};
+const D=a=>new Date(a[0],a[1]-1,a[2]);
+const dstr=a=>D(a).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const AWCATS=[
+ {n:'Outstanding Researcher Award',for:['Faculty','Researchers'],e:'For researchers with 10 or more years of experience after their doctorate (or equivalent) and a sustained record of high-quality, influential research.',i:'★'},
+ {n:'Young Researcher Award',for:['Faculty','Researchers','Students'],e:`For researchers aged 40 or under, or within 8 years of completing their doctorate, on ${dstr(AW.close)}.`,i:'✦'},
+ {n:'Excellence in Teaching and Mentoring Award',for:['Faculty'],e:'For faculty with at least 5 years of teaching who have shaped students\u2019 research and careers.',i:'❖'},
+ {n:'Research Impact on Policy Award',for:['Faculty','Researchers'],e:'For research with clear, documented influence on policy, regulation or public decision-making.',i:'◆'},
+ {n:'Responsible Innovation Award',for:['Faculty','Researchers','Students'],e:'For a tool, method or system designed with ethics, safety and sustainability at its core.',i:'✺'},
+ {n:'Women in Research Leadership Award',for:['Faculty','Researchers'],e:'For women researchers who lead teams, programmes or institutions and open doors for others.',i:'✧'},
+ {n:'Best Doctoral Research Award',for:['Students'],e:`For doctoral scholars, or researchers whose doctorate was awarded in ${AW.year-2} or ${AW.year-1}.`,i:'✎'},
+ {n:'Global South Research Champion Award',for:['Faculty','Researchers','Students'],e:'For research that strengthens equity, capacity and voice in the Global South.',i:'◉'}];
+const AWSTEPS=[['Nominate','Submit the nomination form with a profile link, CV and a statement of up to 300 words.'],['Eligibility check','Our team checks each nomination against the category\u2019s eligibility rules.'],['Jury evaluation','At least two independent jury members score it against the published criteria.'],['Shortlist and references','Shortlisted nominees may be asked for references or further evidence.'],['Results and ceremony',`Awardees are announced on ${dstr(AW.results)} and honoured at the ceremony (${AW.ceremony}).`]];
+const RUBRIC=[['Research quality and rigour',30,'Sound methods, credible evidence, high standards.'],['Impact',30,'Academic, societal or policy influence that can be shown.'],['Originality',20,'New ideas, approaches or questions.'],['Leadership and service',10,'Mentoring, collaboration and service to the community.'],['Ethics and responsible practice',10,'Integrity, openness and care for people affected.']];
+const AWARDEES=[ /* add after results: {id:'DRY-AW-2027-0001',name:'',award:'',aff:'',country:'',year:2027,citation:''} */ ];
+const AWFAQ=[
+ ['Who can be nominated?','Faculty, researchers and students anywhere in the world, as long as they meet the eligibility rules of the category.'],
+ ['Do I need to be a DARAYAT member?','No. Nominees and nominators do not need to be members, and members receive no advantage in judging.'],
+ ['Is there a fee?','No. Nominating is free, and awardees never pay to receive an award.'],
+ ['Can I nominate myself?','Yes. Tick “This is a self-nomination” on the form.'],
+ ['How many categories can one person be nominated for?','Up to two categories in each cycle, with one nomination per category.'],
+ ['How are winners chosen?','At least two independent jury members score each nomination out of 100 using the published criteria. Jurors with a conflict of interest step aside.'],
+ ['When are the results announced?','AW_RESULTS'],
+ ['How can someone check that an award is genuine?','Every certificate carries a unique ID. Enter it in the verification tool on this page to see the awardee, award and year.'],
+ ['Can someone who was not selected be nominated again?','Yes. Nominations can be submitted again in a later cycle, ideally with updated evidence.']];
+function awStatus(){const now=new Date(),o=D(AW.open),c=new Date(D(AW.close).getTime()+864e5-1),r=D(AW.results);
+ if(now<o)return {k:'soon',html:`Nominations open <b>${dstr(AW.open)}</b> · closes ${dstr(AW.close)}`,target:o,label:'until nominations open'};
+ if(now<=c){const d=Math.ceil((c-now)/864e5);return {k:'open',html:`<b>Nominations open</b> · closes ${dstr(AW.close)} · ${d} day${d===1?'':'s'} left`,target:c,label:'until nominations close'};}
+ if(now<r)return {k:'review',html:`Nominations closed · results on <b>${dstr(AW.results)}</b>`,target:r,label:'until results'};
+ return {k:'done',html:`<b>${AW.year} awardees announced</b> · see the Hall of Honour`,target:null,label:''};}
+function drawAwards(){
+ const st=awStatus();
+ $$('.aw-year').forEach(e=>e.textContent=AW.year);$$('.aw-year-svg').forEach(e=>e.textContent=AW.year);
+ $$('.aw-status').forEach(e=>e.innerHTML=st.html);
+ const now=new Date();
+ const ph=[['Nominations open',dstr(AW.open),D(AW.open)],['Nominations close',dstr(AW.close),D(AW.close)],['Jury evaluation',AW.review,null],['Results announced',dstr(AW.results),D(AW.results)],['Award ceremony',AW.ceremony,null]];
+ const idx=st.k==='soon'?0:st.k==='open'?1:st.k==='review'?2:4;
+ $('#awTimeline').innerHTML=ph.map((p,i)=>`<div class="${i<idx?'done':i===idx?'now':''}"><small>${i===idx?'Next':'Step '+(i+1)}</small><h3>${esc(p[0])}</h3><p class="m">${esc(p[1])}</p></div>`).join('');
+ $('#awSteps').innerHTML=AWSTEPS.map((s,i)=>`<div class="rv d${i%4+1}"><p class="n">0${i+1}</p><h3>${esc(s[0])}</h3><p class="m">${esc(s[1])}</p></div>`).join('');
+ $('#awRubric').innerHTML=RUBRIC.map((r,i)=>`<div class="rw rv d${i%4+1}"><h3>${esc(r[0])}</h3><b>${r[1]}</b><div class="bar"><i style="--w:${r[1]/30*100}%"></i></div><p>${esc(r[2])}</p></div>`).join('')+`<p class="m" style="font-size:14px">Total: ${RUBRIC.reduce((a,r)=>a+r[1],0)} points</p>`;
+ $('#awFaq').innerHTML=AWFAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a==='AW_RESULTS'?`Results are announced on ${dstr(AW.results)}, after jury evaluation (${AW.review}). Every nominator is informed by email, and awardees are honoured at the ceremony (${AW.ceremony}).`:a)}</p></details>`).join('');
+ $('#a-cat').innerHTML=AWCATS.map(c=>`<option>${esc(c.n)}</option>`).join('');
+ $('#awHomeList').innerHTML=AWCATS.slice(0,5).map(c=>`<li style="display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(246,244,239,.12)"><span style="width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#E4D3AE,#B8955A);color:#0B1626">${c.i}</span><span style="font:400 21px var(--serif)">${esc(c.n)}</span></li>`).join('')+`<li style="padding-top:18px"><a class="more" href="#awards">All ${AWCATS.length} awards →</a></li>`;
+ $('#awFormNote').textContent=st.k==='soon'?`Nominations received before ${dstr(AW.open)} are held and reviewed in the ${AW.year} cycle.`:st.k==='open'?`Nominations close on ${dstr(AW.close)}.`:`Nominations for ${AW.year} have closed. New nominations are held for the next cycle.`;
+ drawCountdown(st);
+}
+let cdTimer=0;
+function drawCountdown(st){const el=$('#awCountdown');clearInterval(cdTimer);if(!st.target){el.innerHTML='';return;}
+ const tick=()=>{let ms=Math.max(0,st.target-new Date());const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  el.innerHTML=[[d,'days'],[h,'hours'],[m,'minutes']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')+`<div style="border:0;text-align:left;display:flex;align-items:center"><span>${esc(st.label)}</span></div>`;};
+ tick();cdTimer=setInterval(tick,30000);}
+let awAud='All';
+function drawCats(){const list=AWCATS.filter(c=>awAud==='All'||c.for.includes(awAud));
+ $('#awFilter').innerHTML=['All','Faculty','Researchers','Students'].map(x=>`<button type="button" data-a="${x}" aria-pressed="${x===awAud}">${x==='All'?'All awards':'For '+x.toLowerCase()}</button>`).join('');
+ $('#awCats').innerHTML=list.map(c=>`<div class="acat in"><span class="ic" aria-hidden="true">${c.i}</span><h3>${esc(c.n)}</h3><p class="elig">${esc(c.e)}</p><div class="for">${c.for.map(f=>`<span>${esc(f)}</span>`).join('')}</div><a href="#nominate" class="more" data-cat="${esc(c.n)}">Nominate for this award →</a></div>`).join('');}
+$('#awFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(b){awAud=b.dataset.a;drawCats();}});
+$('#awCats').addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(!a)return;e.preventDefault();$('#a-cat').value=a.dataset.cat;drawElig();$('#nominate').scrollIntoView({behavior:RM?'auto':'smooth'});});
+const drawElig=()=>{const c=AWCATS.find(x=>x.n===$('#a-cat').value);$('#a-elig').innerHTML=c?`<b>Eligibility:</b> ${esc(c.e)}`:'';};
+$('#a-cat').addEventListener('change',drawElig);
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+const drawWC=()=>{const n=words($('#a-stmt').value),el=$('#a-wc');el.textContent=`${n} / ${AW.maxWords} words`;el.classList.toggle('over',n>AW.maxWords);};
+$('#a-stmt').addEventListener('input',drawWC);
+$('#a-self').addEventListener('change',e=>{$('#a-nominator').hidden=e.target.checked;});
+$('#hoh').innerHTML=AWARDEES.length?AWARDEES.map(a=>`<div class="mrow"><span class="av" aria-hidden="true">★</span><div><b>${esc(a.name)}</b><p class="m" style="font-size:14px">${esc(a.award)} ${esc(a.year)} · ${esc(a.aff)}</p><p style="font-size:14px;margin-top:4px">${esc(a.citation)}</p></div></div>`).join(''):`<div class="dirempty">Our inaugural awardees will be announced on ${dstr(AW.results)}.<br><a class="more" href="#nominate" data-jump="nominate" style="margin-top:10px">Submit a nomination →</a></div>`;
+$('#avform').addEventListener('submit',e=>{e.preventDefault();const id=String($('#avid').value).toUpperCase().replace(/\s+/g,''),r=$('#avres');
+ if(!/^DRY-AW-\d{4}-\d{4}$/.test(id)){r.className='vres bad';r.textContent='Please enter a certificate ID in the format DRY-AW-2027-0001.';return;}
+ const a=AWARDEES.find(x=>x.id.toUpperCase()===id);
+ if(!a){r.className='vres bad';r.innerHTML=`<b>No award found with ID ${esc(id)}.</b><br>Check the ID and try again, or contact us to confirm an award.`;return;}
+ r.className='vres ok';r.innerHTML=`<b>✓ Verified award</b><br>${esc(a.name)} — ${esc(a.award)} ${esc(a.year)}<br>${esc(a.aff)}${a.country?', '+esc(a.country):''}`;});
+drawAwards();drawCats();drawElig();drawWC();
+setInterval(()=>{const k=awStatus().k;if(k!==drawAwards._k){drawAwards._k=k;drawAwards();}},60000);drawAwards._k=awStatus().k;
+
 /* scroll reveal */
 const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
 function observe(){$$('.rv:not(.in)').forEach(el=>{if(!io||RM)el.classList.add('in');else io.observe(el);});}
@@ -954,13 +1215,14 @@ cv.parentElement.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999;});
 document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
 
 /* router */
-const TITLES={home:'DARAYAT — Research Community',about:'About — DARAYAT','focus-areas':'Research Areas — DARAYAT','digital-policy':'Digital Technology & Policy — DARAYAT','public-health':'Public Health & Society — DARAYAT',climate:'Climate & Sustainability — DARAYAT',blog:'Blog — DARAYAT',membership:'Membership — DARAYAT',contact:'Contact — DARAYAT'};
+const TITLES={home:'DARAYAT — Research Community',about:'About — DARAYAT','focus-areas':'Research Areas — DARAYAT','digital-policy':'Digital Technology & Policy — DARAYAT','public-health':'Public Health & Society — DARAYAT',climate:'Climate & Sustainability — DARAYAT',blog:'Blog — DARAYAT',awards:'Research Awards — DARAYAT',membership:'Membership — DARAYAT',contact:'Contact — DARAYAT'};
 const nav=$('#nav'),menu=$('#menu');
 const closeMenu=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu');};
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(o));menu.setAttribute('aria-label',o?'Close menu':'Open menu');});
 const route=()=>{
  let h=(location.hash||'#home').slice(1);
  if(h==='apply'){location.hash='membership';setTimeout(()=>$('#apply').scrollIntoView(),50);return;}
+ if(h==='nominate'||h==='aw-verify'){const t=h;location.hash='awards';setTimeout(()=>$('#'+t).scrollIntoView(),50);return;}
  if(h==='verify'){location.hash='membership';setTimeout(()=>$('#verify').scrollIntoView(),50);return;}
  if(h==='submit'){location.hash='blog';setTimeout(()=>$('#submit').scrollIntoView(),50);return;}
  if(h==='main')return;
@@ -982,7 +1244,7 @@ function wire(id,prefix,subject,fields){
  f.addEventListener('submit',e=>{
   e.preventDefault();
   const v=n=>f.elements[n].value.trim();
-  for(const [n,msg] of fields){const el=f.elements[n];if(el.closest('[hidden]'))continue;const bad=el.type==='checkbox'?!el.checked:(n==='email'?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v(n)):(el.type==='url'?!/^https?:\/\/\S+\.\S+/.test(v(n)):!v(n)));if(bad){err.textContent=msg;el.focus();return;}}
+  for(const [n,msg,test] of fields){const el=f.elements[n];if(el.closest('[hidden]'))continue;const bad=test?!test(v(n)):el.type==='checkbox'?!el.checked:(n==='email'?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v(n)):(el.type==='url'?!/^https?:\/\/\S+\.\S+/.test(v(n)):!v(n)));if(bad){err.textContent=msg;el.focus();return;}}
   err.textContent='';
   const lines=[...f.elements].filter(x=>x.name&&x.type!=='submit'&&x.type!=='button'&&!x.closest('[hidden]')).map(x=>x.type==='hidden'?`Founding fee: ${x.value||'—'}`:x.type==='checkbox'?`[${x.checked?'x':' '}] ${x.labels[0].textContent.trim()}`:`${x.labels&&x.labels[0]?x.labels[0].firstChild.textContent.trim()||x.labels[0].textContent.trim():x.name}: ${x.value.trim()||'—'}`);
   bodies[prefix]=lines.join('\n');
@@ -992,6 +1254,7 @@ function wire(id,prefix,subject,fields){
 }
 wire('mform','m',v=>'Membership application: '+v('type'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['aff','Please enter your university or organisation.'],['country','Please enter your country of residence.'],['qual','Please enter your highest qualification.'],['yrs','Please enter your years of research experience.'],['cv','Please add a link to your CV or research profile (starting with https://).'],['msg','Please complete the last field.']]);
 wire('sform','s',v=>'Article submission: '+v('title'),[['name','Please enter your name.'],['email','Please enter the email you used for membership.'],['aff','Please enter your affiliation.'],['title','Please enter the article title.'],['words','Please enter the approximate word count.'],['abs','Please add a short abstract.'],['link','Please add a link to your manuscript (starting with https://).'],['bio','Please add a short author bio.'],['c1','Article submissions are open to DARAYAT members only.'],['c2','Please confirm the article is your original, unpublished work.'],['c3','Please agree to editorial review and revision.']]);
+wire('aform','a',v=>'Award nomination: '+v('cat')+' — '+v('name'),[['name','Please enter the nominee\'s name.'],['email','Please enter the nominee\'s email address.'],['desig','Please enter the nominee\'s designation.'],['aff','Please enter the nominee\'s institution.'],['country','Please enter the nominee\'s country.'],['profile','Please add a research profile link (starting with https://).'],['cv','Please add a link to the CV and evidence (starting with https://).'],['stmt','Please write why the nominee deserves the award.'],['stmt',`Please keep the statement to ${AW.maxWords} words or fewer.`,t=>words(t)<=AW.maxWords],['nname','Please enter your name as nominator.'],['nemail','Please enter your email address.'],['rel','Please describe your relationship to the nominee.'],['consent','Please confirm the nominee knows about and agrees to this nomination.'],['d1','Please confirm the information is accurate.'],['d2','Please accept that the jury\'s decision is final.']]);
 wire('cform','c',v=>'Enquiry: '+v('topic'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['msg','Please write your message.']]);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(bodies[b.dataset.copy]||'');b.textContent='copied';}catch(_){b.textContent='copy not available here — please select and copy your text';}});
 }
