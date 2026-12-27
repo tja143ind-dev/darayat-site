@@ -489,6 +489,32 @@ footer .pol a:hover{color:#fff}
 .confirmpay form{border-top:1px solid var(--line);background:var(--paper)}
 @media(max-width:980px){.ap{grid-template-columns:1fr}.aphead{position:static}.confirmpay,.paybox{grid-column:1}}
 @media(max-width:560px){.f3{grid-template-columns:1fr}.f3 .span2{grid-column:auto}.areas{grid-template-columns:1fr}.pyamt b{font-size:38px}}
+
+/* contact */
+.creply{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:15px;color:var(--onm)}
+.creply i{width:8px;height:8px;border-radius:50%;background:#5BC38A;box-shadow:0 0 0 4px rgba(91,195,138,.18)}
+.ctopics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ctopic{position:relative;text-align:left;display:grid;gap:8px;padding:26px 28px 52px;background:var(--paper);border:1px solid var(--line);cursor:pointer;font:inherit;color:inherit;transition:border-color .25s,transform .35s var(--ease),background .25s}
+.ctopic b{font:500 22px/1.2 var(--serif);color:var(--ink)}
+.ctopic span{font-size:15px;color:var(--ink2)}
+.ctopic i{position:absolute;left:28px;bottom:20px;font-style:normal;color:var(--brassD);transition:transform .3s var(--ease)}
+.ctopic:hover{border-color:var(--brass);transform:translateY(-3px);background:var(--white)}
+.ctopic:hover i{transform:translateX(6px)}
+.cgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,5vw,72px);align-items:start}
+.cform{background:var(--white);border:1px solid var(--line);padding:clamp(24px,4vw,44px)}
+.cform .ch{font:500 clamp(28px,3vw,36px)/1.15 var(--serif);margin-bottom:4px}
+.cform .wc{margin-top:0;font-weight:400}
+.cform .chk a{color:var(--brassD);text-decoration:underline;text-underline-offset:3px}
+.cside{position:sticky;top:112px;display:grid;gap:32px}
+.cquick{display:grid;gap:2px}
+.cquick h3{font:500 22px var(--serif);margin-bottom:10px}
+.cquick a{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink2);display:flex;justify-content:space-between}
+.cquick a::after{content:"→";color:var(--brassD);transition:transform .3s var(--ease)}
+.cquick a:hover{color:var(--ink)}.cquick a:hover::after{transform:translateX(4px)}
+.cgriev{font-size:14px;color:var(--mute);background:var(--sand);padding:18px 20px}
+.cgriev a{color:var(--brassD);text-decoration:underline}
+@media(max-width:980px){.ctopics{grid-template-columns:repeat(2,minmax(0,1fr))}.cgrid{grid-template-columns:1fr}.cside{position:static}}
+@media(max-width:560px){.ctopics{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1050,25 +1076,56 @@ footer .pol a:hover{color:#fff}
  <section class="phero dark"><span class="orb" aria-hidden="true"></span><div class="wrap">
   <p class="crumb"><a href="#home">Home</a> / Contact</p>
   <h1 class="rv">Let's talk.</h1>
-  <p class="lead rv d1" style="margin-top:28px">Questions about membership, collaboration or writing for the blog — we'd like to hear from you.</p>
+  <p class="lead rv d1" style="margin-top:28px">Questions about membership, payments, the Research Awards, collaboration or writing for the blog. Send us a message and the right person will reply.</p>
+  <p class="creply rv d2"><i aria-hidden="true"></i>We reply within 2 working days</p>
  </div></section>
- <section class="band"><div class="wrap g2">
-  <form id="cform" class="rv" novalidate>
+ <section class="band white"><div class="wrap">
+  <div class="head rv"><div><p class="kick">How can we help?</p><h2>Choose a topic to get started.</h2></div></div>
+  <div class="ctopics"><button type="button" class="ctopic rv d1" data-topic="Membership"><b>Membership</b><span>Joining, grades, renewals and your member ID.</span><i aria-hidden="true">→</i></button><button type="button" class="ctopic rv d2" data-topic="Payments and refunds"><b>Payments &amp; refunds</b><span>Fee payments, receipts and refund requests.</span><i aria-hidden="true">→</i></button><button type="button" class="ctopic rv d3" data-topic="Research Awards"><b>Research Awards</b><span>Nominations, categories and certificates.</span><i aria-hidden="true">→</i></button><button type="button" class="ctopic rv d1" data-topic="Writing for the blog"><b>Writing for the blog</b><span>Article ideas, submissions and revisions.</span><i aria-hidden="true">→</i></button><button type="button" class="ctopic rv d2" data-topic="Research collaboration"><b>Research collaboration</b><span>Joint projects, working groups and policy work.</span><i aria-hidden="true">→</i></button><button type="button" class="ctopic rv d3" data-topic="Institutional partnership"><b>Institutional partnership</b><span>Universities and organisations working with us.</span><i aria-hidden="true">→</i></button></div>
+ </div></section>
+ <section class="band" id="contact-form"><div class="wrap cgrid">
+  <form id="cform" class="cform rv" novalidate>
+   <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="c-hp">Leave this field empty</label><input id="c-hp" name="website_hp" tabindex="-1" autocomplete="off"></div>
+   <h2 class="ch">Send us a message</h2>
+   <label for="c-topic">Topic<select id="c-topic" name="topic"><option>Membership</option><option>Payments and refunds</option><option>Research Awards</option><option>Writing for the blog</option><option>Research collaboration</option><option>Institutional partnership</option><option>Joining a board or committee</option><option>Events and speaking</option><option>Media enquiry</option><option>Privacy or data request</option><option>Something else</option></select></label>
    <div class="f2">
     <label for="c-name">Full name<input id="c-name" name="name" autocomplete="name" required></label>
     <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
    </div>
-   <label for="c-topic">Topic<select id="c-topic" name="topic"><option>Membership</option><option>Research collaboration</option><option>Writing for the blog</option><option>Media enquiry</option><option>Something else</option></select></label>
-   <label for="c-msg">Message<textarea id="c-msg" name="msg" required></textarea></label>
+   <div class="f2">
+    <label for="c-phone">Phone (optional)<input id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></label>
+    <label for="c-country">Country (optional)<input id="c-country" name="country" autocomplete="country-name"></label>
+   </div>
+   <div class="f2">
+    <label for="c-aff">University or organisation (optional)<input id="c-aff" name="aff" autocomplete="organization"></label>
+    <label for="c-ref">Reference number (optional)<input id="c-ref" name="ref" placeholder="e.g. MEM-2027-0123 or NOM-2027-0045" autocapitalize="characters"></label>
+   </div>
+   <label for="c-subject">Subject<input id="c-subject" name="subject" maxlength="150" required></label>
+   <label for="c-msg">Message<textarea id="c-msg" name="msg" maxlength="5000" required></textarea><span class="wc" id="c-cc">0 / 5000 characters</span></label>
+   <label class="chk"><input type="checkbox" name="copy" checked> Email me a copy of my message.</label>
+   <label class="chk"><input type="checkbox" name="consent"> I agree that DARAYAT may use these details to reply to me, as described in the <a href="#privacy">Privacy Policy</a>.</label>
    <p class="err" id="cerr" role="alert"></p>
-   <div><button class="btn ink" type="submit">Prepare email <span class="ar" aria-hidden="true">→</span></button></div>
-   <div class="note" id="cnote" hidden>Your email app should open with your message ready to send. If it doesn't, write to <b>info@darayat.com</b> — or <button type="button" class="linkbtn" data-copy="c">copy your message</button>.</div>
+   <div class="apsubmit"><button class="btn ink" type="submit" id="c-btn">Send message <span class="ar" aria-hidden="true">→</span></button><p class="m">You will get a reference number and a confirmation email.</p></div>
+   <div class="note" id="cnote" hidden tabindex="-1"></div>
   </form>
-  <div class="info rv d2">
-   <div><small>Email</small><a href="mailto:info@darayat.com">info@darayat.com</a></div>
-   <div><small>Phone</small><a href="tel:+44234500000">+44 234 500 000</a></div>
-   <div><small>Office</small>85 Grenville Road, Chafford Hundred<br>Grays, RM16 6BG, United Kingdom</div>
-  </div>
+  <aside class="cside rv d2">
+   <div class="info">
+    <div><small>Email</small><a href="mailto:info@darayat.com">info@darayat.com</a></div>
+    <div><small>Phone</small><a href="tel:+44234500000">+44 234 500 000</a></div>
+    <div><small>Office</small>85 Grenville Road, Chafford Hundred<br>Grays, RM16 6BG, United Kingdom</div>
+    <div><small>Response time</small>Within 2 working days, Monday to Friday</div>
+   </div>
+   <div class="cquick"><h3>Quick answers</h3>
+    <a href="#membership">Membership grades and fees</a>
+    <a href="#apply">Apply for membership</a>
+    <a href="#confirm-pay">Confirm a membership payment</a>
+    <a href="#verify">Verify a member</a>
+    <a href="#nominate">Nominate for an award</a>
+    <a href="#submit">Submit an article</a>
+    <a href="#refunds">Cancellation and refunds</a>
+   </div>
+   <p class="cgriev"><b>Grievance Officer.</b> For complaints or privacy requests, choose the topic “Privacy or data request” or write to <a href="mailto:info@darayat.com">info@darayat.com</a>. We acknowledge within 48 hours and aim to resolve within 15 days.</p>
+  </aside>
  </div></section>
 </div>
 
@@ -1459,7 +1516,7 @@ function drawFeeLine(){const t=$('#m-type').value,x=feeFor(t),box=$('#feebox');i
  let h=`<div class="fbmain"><small>Your fee</small><b>${main}</b><span>${esc(x.per)}</span></div>`;
  if(t==='Fellow')h+=`<p>No application fee. The lifetime fee is requested only if Fellowship is awarded.</p>`;
  else if(c==='INR')h+=`<p>You pay after you submit, by UPI, card or netbanking through Razorpay. Fully refunded if your application is not approved.</p>`;
- else h+=`<p>International members pay through Razorpay by card, in rupees: <b>${fmt(inrPay,'INR')}</b> (about ${main}). Your card provider converts it automatically. Fully refunded if your application is not approved.</p>`;
+ else h+=`<p>For members outside India: after you apply, we email you a secure link to pay ${main} by debit or credit card. Fully refunded if your application is not approved.</p>`;
  box.innerHTML=h;}
 function fellowToggle(){const t=$('#m-type').value,fel=t==='Fellow',inst=t==='Institutional Partner';
  $('#fellowx').hidden=!fel;$('#instx').hidden=!inst;$('#m-stage-w').hidden=inst;
@@ -1489,7 +1546,8 @@ $('#mform').addEventListener('submit',async e=>{e.preventDefault();const f=e.tar
  catch(_){err.textContent='We could not reach the server. Please check your connection and try again.';}
  finally{btn.disabled=false;btn.innerHTML=label;}});
 function showPay(j,email){const box=$('#mpay'),ref=esc(j.ref),cp=`<button type="button" class="cpbtn" data-cp="${ref}">Copy</button>`;
- if(!j.pay){box.innerHTML=`<p class="kick">Application received</p><h3>Thank you. Your Fellowship application is in.</h3><div class="pyref"><small>Your reference</small><b>${ref}</b>${cp}</div><p>We have emailed a confirmation to <b>${esc(email)}</b>. The Fellowship Committee will assess your application and write to you with its decision. There is nothing to pay now: the lifetime fee is requested only if Fellowship is awarded.</p>`;}
+ if(j.pay&&j.later){box.innerHTML=`<p class="kick">Application received</p><h3>Thank you. Your application is in.</h3><div class="pygrid"><div class="pyamt"><small>Your fee</small><b>${esc(j.fee)}</b><span>${esc(j.grade)} · ${esc(j.term)}</span></div><div class="pyref"><small>Your reference</small><b>${ref}</b>${cp}<span>Please keep it for your records</span></div></div><p>We have emailed a confirmation to <b>${esc(email)}</b>. For members outside India, we will email you a secure link to pay your fee by debit or credit card. You do not need to do anything until then.</p><p class="pysmall">Not approved? You get a full refund (<a href="#refunds">Refund Policy</a>).</p>`;}
+ else if(!j.pay){box.innerHTML=`<p class="kick">Application received</p><h3>Thank you. Your Fellowship application is in.</h3><div class="pyref"><small>Your reference</small><b>${ref}</b>${cp}</div><p>We have emailed a confirmation to <b>${esc(email)}</b>. The Fellowship Committee will assess your application and write to you with its decision. There is nothing to pay now: the lifetime fee is requested only if Fellowship is awarded.</p>`;}
  else{const inr=fmt(j.inr,'INR'),safe=/^https:\/\//.test(j.payUrl||'')?j.payUrl:'https://razorpay.me/@darayat';
   box.innerHTML=`<p class="kick">Step 2 of 4 · Pay your fee</p><h3>Application received. Now pay your membership fee.</h3>
   <div class="pygrid"><div class="pyamt"><small>Amount to pay</small><b>${inr}</b>${j.usd?`<span>Your ${esc(j.fee)} fee, paid in rupees</span>`:`<span>${esc(j.grade)} · ${esc(j.term)}</span>`}<button type="button" class="cpbtn" data-cp="${j.inr}">Copy amount</button></div>
@@ -1498,7 +1556,7 @@ function showPay(j,email){const box=$('#mpay'),ref=esc(j.ref),cp=`<button type="
   <div class="pyacts"><a class="btn gold" href="${esc(safe)}" target="_blank" rel="noopener">Pay ${inr} securely with Razorpay <span class="ar" aria-hidden="true">→</span></a><button class="btn line" type="button" id="py-paid">I have paid — confirm payment</button></div>
   <p class="pysmall">Payments are processed securely by Razorpay on behalf of DARAYAT. The payment page may show the name of DARAYAT’s registered account holder. We have also emailed these instructions to <b>${esc(email)}</b>. Not approved? You get a full refund (<a href="#refunds">Refund Policy</a>).</p>`;}
  $('#mform').hidden=true;box.hidden=false;
- $('#p-ref').value=j.ref;$('#p-email').value=email;if(j.inr&&j.pay)$('#p-amount').value=j.inr;
+ $('#p-ref').value=j.ref;$('#p-email').value=email;if(j.inr&&j.pay&&!j.later)$('#p-amount').value=j.inr;
  const pb=$('#py-paid');if(pb)pb.addEventListener('click',()=>{const d=$('#confirm-pay');d.open=true;d.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});setTimeout(()=>$('#p-pid').focus({preventScroll:true}),RM?0:500);});
  box.focus({preventScroll:true});box.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const old=b.textContent;try{await navigator.clipboard.writeText(b.dataset.cp);b.textContent='Copied';}catch(_){b.textContent='Select and copy';}setTimeout(()=>b.textContent=old,1600);});
@@ -1799,7 +1857,22 @@ function wire(id,prefix,subject,fields,send){
 }
 wire('sform','s',v=>'Article submission: '+v('title'),[['name','Please enter your name.'],['email','Please enter the email you used for membership.'],['aff','Please enter your affiliation.'],['title','Please enter the article title.'],['words','Please enter the approximate word count.'],['abs','Please add a short abstract.'],['link','Please add a link to your manuscript (starting with https://).'],['bio','Please add a short author bio.'],['c1','Article submissions are open to DARAYAT members only.'],['c2','Please confirm the article is your original, unpublished work.'],['c3','Please agree to editorial review and revision.']]);
 wire('aform','a',v=>'Award nomination: '+v('cat')+' — '+v('name'),[['name','Please enter the nominee\'s name.'],['email','Please enter the nominee\'s email address.'],['desig','Please enter the nominee\'s designation.'],['aff','Please enter the nominee\'s institution.'],['country','Please enter the nominee\'s country.'],['profile','Please add a research profile link (starting with https://).'],['cv','Please add a link to the CV and evidence (starting with https://).'],['stmt','Please write why the nominee deserves the award.'],['stmt',`Please keep the statement to ${AW.maxWords} words or fewer.`,t=>words(t)<=AW.maxWords],['nname','Please enter your name as nominator.'],['nemail','Please enter your email address.'],['rel','Please describe your relationship to the nominee.'],['consent','Please confirm the nominee knows about and agrees to this nomination.'],['d1','Please confirm the information is accurate.'],['d2','Please accept that the jury\'s decision is final.']],sendNomination);
-wire('cform','c',v=>'Enquiry: '+v('topic'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['msg','Please write your message.']]);
+/* contact form: sends to the DARAYAT inbox through the server */
+const C_START=Date.now();
+$$('.ctopic').forEach(b=>b.addEventListener('click',()=>{$('#c-topic').value=b.dataset.topic;$('#contact-form').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>$('#c-name').focus({preventScroll:true}),RM?0:600);}));
+$('#c-msg').addEventListener('input',()=>{const n=$('#c-msg').value.length;$('#c-cc').textContent=`${n} / 5000 characters`;});
+$('#cform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,g=n=>f.elements[n],v=n=>g(n).value.trim(),err=$('#cerr'),note=$('#cnote'),btn=$('#c-btn');
+ const ref=v('ref').toUpperCase().replace(/\s+/g,'');
+ const checks=[[!v('name'),'name','Please enter your name.'],[!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')),'email','Please enter a valid email address.'],[!!v('phone')&&!/^\+?[0-9 ()\-]{7,20}$/.test(v('phone')),'phone','Please check your phone number, or leave it empty.'],[!!ref&&!/^[A-Z]{2,4}-[0-9A-Z\-]{4,30}$/.test(ref),'ref','Please check your reference number (for example MEM-2027-0123), or leave it empty.'],[!v('subject'),'subject','Please add a subject.'],[v('msg').length<20,'msg','Please write a little more (at least 20 characters).'],[!g('consent').checked,'consent','Please agree to the Privacy Policy so we can reply to you.']];
+ for(const [bad,el,msg] of checks){if(bad){err.textContent=msg;g(el).focus();return;}}
+ err.textContent='';note.hidden=true;
+ if(!onSite()){err.textContent='This preview cannot send messages. Please use the form on darayat.com, or write to info@darayat.com.';return;}
+ btn.disabled=true;const label=btn.innerHTML;btn.textContent='Sending…';
+ try{const r=await fetch('/wp-json/darayat/v1/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:v('topic'),name:v('name'),email:v('email'),phone:v('phone'),country:v('country'),aff:v('aff'),ref,subject:v('subject'),msg:v('msg'),copy:g('copy').checked,consent:true,website_hp:v('website_hp'),elapsed:Math.round((Date.now()-C_START)/1000)}),credentials:'omit'});let j={};try{j=await r.json();}catch(_){}
+  if(r.ok&&j.ok){const em=v('email');note.innerHTML=`<b>✓ Message sent.</b> Your reference is <b>${esc(j.ref)}</b>. We have emailed a confirmation to <b>${esc(em)}</b> and will reply within 2 working days.`;note.hidden=false;['subject','msg','ref'].forEach(n=>g(n).value='');g('consent').checked=false;$('#c-cc').textContent='0 / 5000 characters';note.focus({preventScroll:true});note.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});}
+  else err.textContent=j.error||'We could not send your message. Please try again, or write to info@darayat.com.';}
+ catch(_){err.textContent='We could not reach the server. Please check your connection, or write to info@darayat.com.';}
+ finally{btn.disabled=false;btn.innerHTML=label;}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(bodies[b.dataset.copy]||'');b.textContent='copied';}catch(_){b.textContent='copy not available here — please select and copy your text';}});
 }
 </script>
