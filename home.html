@@ -414,6 +414,35 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
 [hidden]{display:none !important}
 .skip{position:absolute;left:-9999px;top:8px;background:var(--brass);color:var(--ink);padding:12px 16px;z-index:99}.skip:focus{left:8px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.js .rv{opacity:1;transform:none}.h-word>span{transform:none}html{scroll-behavior:auto}}
+
+/* policies */
+.lg-hero h1{font-size:clamp(40px,5.6vw,72px)}
+.lgdate{margin-top:22px;font-size:14px;color:var(--brass)}
+.legal{display:grid;grid-template-columns:260px minmax(0,760px);gap:56px;align-items:start}
+.lgnav{position:sticky;top:112px;display:grid;gap:4px;font-size:15px}
+.lgnav b{font-size:13px;font-weight:600;color:var(--brassD);letter-spacing:.03em;margin-bottom:8px}
+.lgnav a{padding:10px 14px;border-left:2px solid var(--line);color:var(--ink2);transition:border-color .2s,color .2s,background .2s}
+.lgnav a:hover{color:var(--ink);border-left-color:var(--brass)}
+.lgnav a[aria-current]{color:var(--ink);font-weight:600;border-left-color:var(--brass);background:var(--white)}
+.lgbody{font-size:17px;line-height:1.7;color:var(--ink2)}
+.lgbody h2{font:500 clamp(24px,2.4vw,30px)/1.2 var(--serif);color:var(--ink);margin:48px 0 14px;letter-spacing:-.01em}
+.lgbody h2:first-child{margin-top:0}
+.lgbody p+p{margin-top:14px}
+.lgbody ul,.lgbody ol{margin:14px 0 0;padding-left:1.25em;display:grid;gap:10px}
+.lgbody li::marker{color:var(--brassD)}
+.lgbody b{color:var(--ink);font-weight:600}
+.lgbody a{color:var(--brassD);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.lgnote{background:var(--sand);border-left:3px solid var(--brass);padding:20px 24px;margin:6px 0 16px;color:var(--ink)}
+.lgtable{overflow-x:auto;margin-top:8px;border:1px solid var(--line);background:var(--white)}
+.lgtable table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.lgtable th,.lgtable td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.lgtable th{font-weight:600;color:var(--ink);background:var(--paper)}
+.lgtable tr:last-child td{border-bottom:0}
+footer .pol{display:flex;flex-wrap:wrap;gap:6px 22px}
+footer .pol a:hover{color:#fff}
+@media(max-width:900px){.legal{grid-template-columns:1fr;gap:32px}.lgnav{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.lgnav b{grid-column:1/-1}}
+@media(max-width:480px){.lgnav{grid-template-columns:1fr}}
+@media(max-width:600px){.lgtable table{min-width:0;font-size:14px}.lgtable th,.lgtable td{padding:12px 14px}}
 </style>
 </head>
 <body>
@@ -555,10 +584,10 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
   <div class="rows rv d2" id="disc"></div>
  </div></section>
  <section class="band white" id="people"><div class="wrap">
-  <div class="head rv"><div><p class="kick">Our people</p><h2>Leadership and boards</h2><p class="lead" style="margin-top:20px">DARAYAT is guided by scientists and academics from across disciplines and regions. Appointments are being made for our founding boards; profiles appear here as they are confirmed.</p></div></div>
+  <div class="head rv"><div><p class="kick">Our people</p><h2>Leadership and boards</h2><p class="lead" style="margin-top:20px">DARAYAT is guided by scientists and academics from across disciplines and regions. Appointments are being made for our founding boards; profiles appear here as they are confirmed. All positions are honorary and carry no salary or remuneration.</p></div></div>
   <div class="pf rv" id="pf" role="group" aria-label="Show"></div>
   <div id="peopleList"></div>
-  <div class="invite rv"><div><h3>Join a DARAYAT board</h3><p>We welcome expressions of interest from established scientists and academics who share our commitment to independent, evidence-based research.</p></div><a class="btn gold" href="#contact">Express interest <span class="ar" aria-hidden="true">→</span></a></div>
+  <div class="invite rv"><div><h3>Join a DARAYAT board</h3><p>We welcome expressions of interest from established scientists and academics who share our commitment to independent, evidence-based research. All board and committee roles are honorary and unpaid.</p></div><a class="btn gold" href="#contact">Express interest <span class="ar" aria-hidden="true">→</span></a></div>
  </div></section>
 </div>
 
@@ -925,6 +954,260 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
   </div>
  </div></section>
 </div>
+
+<!-- ================= POLICIES ================= -->
+<div data-page="terms" hidden>
+ <section class="phero dark lg-hero"><span class="orb" aria-hidden="true"></span><div class="wrap">
+  <p class="crumb"><a href="#home">Home</a> / Policies / Terms &amp; Conditions</p>
+  <h1 class="rv">Terms &amp; Conditions</h1>
+  <p class="lead rv d1">The terms that apply when you use darayat.com, apply for membership, nominate for an award or write for the DARAYAT blog.</p>
+  <p class="lgdate rv d2">Last updated: 27 December 2026</p>
+ </div></section>
+ <section class="band"><div class="wrap legal">
+  <nav class="lgnav" aria-label="Policies"><b>Policies</b><a href="#terms" aria-current="page">Terms &amp; Conditions</a><a href="#privacy">Privacy Policy</a><a href="#refunds">Cancellation &amp; Refund Policy</a><a href="#delivery">Delivery Policy</a></nav>
+  <article class="lgbody">
+   <h2>1. About these terms</h2>
+   <p>DARAYAT (“DARAYAT”, “we”, “us”) is an independent research and policy community of researchers and students. These Terms &amp; Conditions apply to everyone who visits darayat.com or uses any service we offer, including membership, the Research Awards, events and the DARAYAT blog. By using the website or any of these services you agree to these terms, to our <a href="#privacy">Privacy Policy</a>, our <a href="#refunds">Cancellation &amp; Refund Policy</a> and our <a href="#delivery">Delivery Policy</a>. If you do not agree, please do not use the website or our services.</p>
+
+   <h2>2. Honorary positions — no salary or remuneration</h2>
+   <div class="lgnote"><p><b>Every position at DARAYAT is honorary.</b> This includes the President, Vice-President, Secretary-General, Directors, the Scientific Advisory Board, the Editorial Board, the Awards Jury, committee members, reviewers, coordinators, Fellows and every other title or designation that DARAYAT confers.</p></div>
+   <ul>
+    <li>No person holding a DARAYAT position or designation receives a salary, honorarium, fee, stipend, commission or any other remuneration from DARAYAT for that role.</li>
+    <li>An honorary appointment is voluntary. It does not create employment, a contract of service, a partnership or an agency relationship with DARAYAT, and it gives no right to payment now or in the future.</li>
+    <li>Membership grades (Student, Associate, Fellow and Institutional Partner) and awards are recognitions within the community. They are not jobs, employment offers or academic degrees.</li>
+    <li>DARAYAT never charges anyone a fee to be appointed to a board, committee, jury or other honorary position. If anyone asks you for money in exchange for such a position, please report it to <a href="mailto:info@darayat.com">info@darayat.com</a>.</li>
+    <li>People in honorary roles act in good faith and in their personal capacity. Their views are their own and do not necessarily represent DARAYAT or their employers.</li>
+   </ul>
+
+   <h2>3. Membership</h2>
+   <ul>
+    <li><b>Eligibility.</b> Membership is open to students, researchers, academics, professionals and organisations who meet the criteria for their chosen grade, as described on the <a href="#membership">Membership</a> page. Applicants must be at least 18 years old. Students under 18 may apply only with the consent of a parent or guardian.</li>
+    <li><b>Applications.</b> You must give true, accurate and complete information. We may ask for evidence of your studies, affiliation or research record. DARAYAT may accept or decline any application at its discretion and is not required to give reasons.</li>
+    <li><b>Fees.</b> Fees for each grade are shown on the <a href="#membership">Membership</a> page in Indian rupees (₹) for members in India and in US dollars ($) for members elsewhere. Any applicable taxes are shown at payment. Fellowship has no application fee; its one-time lifetime fee is payable only if Fellowship is awarded. We may change fees in future; a change never affects a membership you have already paid for.</li>
+    <li><b>Term.</b> Student, Associate and Institutional memberships run for the period you paid for (one year, or three years for the three-year Associate option) from the date your membership is activated. Fellowship is held for life, subject to section 7. Memberships do not renew automatically, and we never charge you again without your action.</li>
+    <li><b>Personal and non-transferable.</b> Individual membership belongs to the named member and cannot be transferred or shared. Institutional Partner benefits apply to the named organisation and the people it nominates.</li>
+    <li><b>Use of credentials.</b> You may describe yourself as a member of DARAYAT in your grade, and you may use your certificate, digital card and member ID to show that you are a member. You may not suggest that you speak for DARAYAT, or use the DARAYAT name or logo in other ways, without our written permission.</li>
+   </ul>
+
+   <h2>4. Payments</h2>
+   <p>Payments are processed by secure, licensed third-party payment providers such as Razorpay (and, for international payments, any other provider we name at payment). DARAYAT does not see or store your card details, UPI PIN or bank login. The payment provider’s own terms and privacy policy also apply to your payment. Cancellations and refunds are covered by our <a href="#refunds">Cancellation &amp; Refund Policy</a>.</p>
+
+   <h2>5. Research Awards</h2>
+   <ul>
+    <li>Nominating is free, and awardees never pay to receive an award.</li>
+    <li>Nominations must be truthful and made with the nominee’s knowledge. Self-nominations are accepted where the category allows them.</li>
+    <li>Nominations are assessed by the Awards Jury against the published criteria. The jury’s decisions are final, and we do not enter into correspondence about individual results.</li>
+    <li>Jury members declare any conflict of interest and do not assess nominations where one exists.</li>
+    <li>DARAYAT may withdraw an award if it was obtained through false information or if the awardee is later found to have committed serious misconduct.</li>
+   </ul>
+
+   <h2>6. Writing for the DARAYAT blog</h2>
+   <ul>
+    <li>Only members may submit articles. Every submission goes through editorial review, and publication is at the editors’ discretion. We may ask for revisions or decline a piece.</li>
+    <li>You keep the copyright in your article. By submitting it, you give DARAYAT a non-exclusive, worldwide, royalty-free licence to edit, publish, translate, share and archive it, with credit to you, on our website, newsletters and social channels.</li>
+    <li>You confirm that your article is your own original work, that you have permission for any material you include from others, that it is properly cited, and that it is not defamatory, unlawful or plagiarised. Disclose any use of AI tools in preparing your article.</li>
+    <li>Contributors are not paid for articles. Views expressed are those of the authors and do not necessarily reflect the views of DARAYAT.</li>
+   </ul>
+
+   <h2>7. Code of conduct</h2>
+   <p>Members and everyone taking part in DARAYAT activities are expected to act with honesty, respect and academic integrity. Harassment, discrimination, plagiarism, fabrication or falsification of research, misuse of DARAYAT credentials and unlawful behaviour are not acceptable. DARAYAT may suspend or end a membership, remove content or withdraw an award or honorary position in the case of serious or repeated breaches, after giving the person a chance to respond where reasonable.</p>
+
+   <h2>8. Website content and intellectual property</h2>
+   <p>The DARAYAT name, logo and website design, and content we create, belong to DARAYAT or our licensors. Articles belong to their authors as described in section 6. You may read, share links to and quote short extracts from our content with credit. You may not copy, republish or use our content commercially without permission. Do not misuse the website, for example by trying to break its security, sending spam through its forms or collecting data from it with automated tools.</p>
+
+   <h2>9. Disclaimer and limitation of liability</h2>
+   <p>Content on darayat.com is provided for general information and research discussion. It is not legal, financial, medical or other professional advice. We work to keep the website accurate and available but cannot guarantee that it is always error-free or uninterrupted. To the extent permitted by law, DARAYAT is not liable for any indirect or consequential loss arising from your use of the website or our services, and our total liability to you for any claim related to a paid service is limited to the amount you paid for that service. Nothing in these terms limits any right you have under consumer protection law.</p>
+
+   <h2>10. Links to other websites</h2>
+   <p>Our website may link to other websites, including payment providers and authors’ profiles. We are not responsible for their content or their privacy practices.</p>
+
+   <h2>11. Changes to these terms</h2>
+   <p>We may update these terms from time to time. The date at the top shows when they were last changed. The version published when you pay for a service applies to that service.</p>
+
+   <h2>12. Governing law and disputes</h2>
+   <p>These terms are governed by the laws of India. We will always try to resolve a concern informally first. Please write to us and we will respond within 15 days. Any dispute that cannot be resolved informally is subject to the jurisdiction of the competent courts in India.</p>
+
+   <h2>13. Contact and grievances</h2>
+   <p>For questions about these terms, or to raise a grievance, write to the DARAYAT Grievance Officer at <a href="mailto:info@darayat.com">info@darayat.com</a>. We acknowledge grievances within 48 hours and aim to resolve them within 15 days.</p>
+  </article>
+ </div></section>
+</div>
+
+<div data-page="privacy" hidden>
+ <section class="phero dark lg-hero"><span class="orb" aria-hidden="true"></span><div class="wrap">
+  <p class="crumb"><a href="#home">Home</a> / Policies / Privacy Policy</p>
+  <h1 class="rv">Privacy Policy</h1>
+  <p class="lead rv d1">What personal information DARAYAT collects, why we collect it, how we protect it and the choices you have.</p>
+  <p class="lgdate rv d2">Last updated: 27 December 2026</p>
+ </div></section>
+ <section class="band"><div class="wrap legal">
+  <nav class="lgnav" aria-label="Policies"><b>Policies</b><a href="#terms">Terms &amp; Conditions</a><a href="#privacy" aria-current="page">Privacy Policy</a><a href="#refunds">Cancellation &amp; Refund Policy</a><a href="#delivery">Delivery Policy</a></nav>
+  <article class="lgbody">
+   <h2>1. Who we are</h2>
+   <p>DARAYAT is responsible for the personal information collected through darayat.com and our services. This policy is written to meet the Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000 of India, and to respect the rights of visitors from other countries, including those covered by the GDPR. Questions can be sent to <a href="mailto:info@darayat.com">info@darayat.com</a>.</p>
+
+   <h2>2. Information we collect</h2>
+   <ul>
+    <li><b>Membership applications:</b> your name, email, phone number, country, affiliation, position, academic and research details, profile links (such as ORCID or Google Scholar), CV and the information in your statement.</li>
+    <li><b>Award nominations:</b> the nominator’s name and email, and the nominee’s name, email, affiliation, profile link, CV link and nomination statement.</li>
+    <li><b>Article submissions:</b> your name, email, affiliation, short biography and your article.</li>
+    <li><b>Contact messages:</b> your name, email and message.</li>
+    <li><b>Payments:</b> the amount, date, payment reference and status that our payment provider sends us. We do not receive or store your card number, CVV, UPI PIN or bank login.</li>
+    <li><b>Technical information:</b> our hosting provider records basic technical data such as IP address, browser type and pages requested, to keep the website secure and prevent abuse.</li>
+   </ul>
+
+   <h2>3. How we use it</h2>
+   <ul>
+    <li>To assess and process membership applications, issue member IDs and certificates, and run the member directory and verification service.</li>
+    <li>To receive and evaluate award nominations and contact nominees and awardees.</li>
+    <li>To review, edit and publish articles with credit to their authors.</li>
+    <li>To confirm payments, issue receipts and process refunds.</li>
+    <li>To reply to messages and send service emails about your membership, nomination or submission.</li>
+    <li>To keep the website secure, prevent spam and fraud, and meet legal and accounting obligations.</li>
+   </ul>
+   <p>We use your information only on the basis of your consent, to provide the service you asked for, or where the law requires it. We never sell or rent personal information, and we do not use it for third-party advertising.</p>
+
+   <h2>4. What becomes public</h2>
+   <p>Some information is shown publicly only because the service is designed that way: an approved member’s name, grade, member ID, affiliation and research area may appear in the member directory and verification tool; awardees’ names, affiliations and citations are published; and an article is published with its author’s name, affiliation and short biography. If you prefer not to appear in the public member directory, tell us and we will remove you from it.</p>
+
+   <h2>5. Who we share it with</h2>
+   <ul>
+    <li><b>Payment providers</b> such as Razorpay, which process payments under their own privacy policies.</li>
+    <li><b>Service providers</b> that host the website and deliver email for us, only as needed to provide those services.</li>
+    <li><b>Reviewers</b> in honorary roles, such as the Fellowship Committee, the Awards Jury and the Editorial Board, who see only what they need to assess an application, nomination or article and are asked to keep it confidential.</li>
+    <li><b>Authorities</b>, where the law requires it.</li>
+   </ul>
+
+   <h2>6. Cookies and similar technologies</h2>
+   <p>darayat.com does not use advertising or tracking cookies. It remembers small settings in your own browser, such as your chosen currency, so the site works the way you left it. Fonts are loaded from Google Fonts, which receives your IP address to deliver them. Security and caching tools used by our hosting provider may set technical cookies that are needed for the website to work.</p>
+
+   <h2>7. How long we keep it</h2>
+   <ul>
+    <li>Membership records: for as long as you are a member, and up to 3 years afterwards.</li>
+    <li>Applications that are not approved, nominations and unpublished submissions: up to 2 years.</li>
+    <li>Payment and accounting records: as long as tax and accounting laws require, usually 8 years.</li>
+    <li>Contact messages: up to 2 years.</li>
+   </ul>
+   <p>After that, information is deleted or made anonymous.</p>
+
+   <h2>8. How we protect it</h2>
+   <p>The website uses HTTPS encryption. Access to applications and nominations is limited to the people who need it, and our forms are protected against spam and abuse. No online service can be completely secure, but we take reasonable steps to protect your information and will inform affected people and authorities of a serious data breach as the law requires.</p>
+
+   <h2>9. Your rights</h2>
+   <p>You can ask us to show you the personal information we hold about you, correct or update it, delete it, or withdraw your consent. You can also ask to be removed from the member directory or to stop receiving emails. Write to <a href="mailto:info@darayat.com">info@darayat.com</a> from the email address you used with us. We respond within 30 days. If you withdraw consent, we may no longer be able to provide the related service. You may also complain to the Data Protection Board of India or to the data protection authority in your country.</p>
+
+   <h2>10. Children</h2>
+   <p>Our services are meant for adults. We do not knowingly collect information from anyone under 18 without the verifiable consent of a parent or guardian. If you believe a child has sent us information without that consent, please contact us and we will delete it.</p>
+
+   <h2>11. International transfers</h2>
+   <p>Our members and service providers are located in several countries, so your information may be processed outside the country where you live. Where this happens, we take reasonable steps to make sure it stays protected.</p>
+
+   <h2>12. Changes to this policy</h2>
+   <p>We may update this policy from time to time. The date at the top shows when it was last changed. For significant changes, we will also tell members by email.</p>
+
+   <h2>13. Grievance Officer</h2>
+   <p>For any privacy question or complaint, contact the DARAYAT Grievance Officer at <a href="mailto:info@darayat.com">info@darayat.com</a>. We acknowledge complaints within 48 hours and aim to resolve them within 15 days.</p>
+  </article>
+ </div></section>
+</div>
+
+<div data-page="refunds" hidden>
+ <section class="phero dark lg-hero"><span class="orb" aria-hidden="true"></span><div class="wrap">
+  <p class="crumb"><a href="#home">Home</a> / Policies / Cancellation &amp; Refund Policy</p>
+  <h1 class="rv">Cancellation &amp; Refund Policy</h1>
+  <p class="lead rv d1">When you can cancel, when you get your money back, and how long it takes.</p>
+  <p class="lgdate rv d2">Last updated: 27 December 2026</p>
+ </div></section>
+ <section class="band"><div class="wrap legal">
+  <nav class="lgnav" aria-label="Policies"><b>Policies</b><a href="#terms">Terms &amp; Conditions</a><a href="#privacy">Privacy Policy</a><a href="#refunds" aria-current="page">Cancellation &amp; Refund Policy</a><a href="#delivery">Delivery Policy</a></nav>
+  <article class="lgbody">
+   <h2>1. At a glance</h2>
+   <div class="lgtable" role="region" aria-label="Refund summary" tabindex="0">
+    <table>
+     <thead><tr><th>Situation</th><th>Refund</th></tr></thead>
+     <tbody>
+      <tr><td>Your application is not approved</td><td>Full refund</td></tr>
+      <tr><td>You withdraw your application before it is approved</td><td>Full refund</td></tr>
+      <tr><td>You paid twice, paid too much, or were charged for a failed payment</td><td>Full refund of the extra amount</td></tr>
+      <tr><td>You ask to cancel within 7 days of your membership being activated</td><td>Full refund, if you have not yet used member benefits (such as attending a members’ event or publishing as a member)</td></tr>
+      <tr><td>After 7 days from activation</td><td>No refund; your membership stays active until the end of its term</td></tr>
+      <tr><td>A paid event is cancelled by DARAYAT</td><td>Full refund, or a place at the rescheduled event if you prefer</td></tr>
+      <tr><td>Membership ended because of a serious breach of the code of conduct</td><td>No refund</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <h2>2. Membership fees</h2>
+   <ul>
+    <li><b>Student, Associate and Institutional Partner memberships:</b> the rules in the table above apply. Three-year Associate memberships are treated in the same way; after the 7-day window, no partial refund is given for unused years.</li>
+    <li><b>Fellowship:</b> there is no application fee. The one-time lifetime fee is requested only after Fellowship is awarded. If you decide not to accept Fellowship, simply do not pay. After payment, the 7-day cancellation window applies.</li>
+    <li><b>No automatic renewal:</b> we never renew a membership or charge you again without your action, so there is nothing to cancel at the end of a term.</li>
+   </ul>
+
+   <h2>3. Awards and blog submissions</h2>
+   <p>Nominating for the DARAYAT Research Awards is free, awardees never pay to receive an award, and there is no fee to submit an article. No refunds are therefore needed for these services. If anyone asks you to pay for an award, nomination or publication on DARAYAT’s behalf, please report it to <a href="mailto:info@darayat.com">info@darayat.com</a>.</p>
+
+   <h2>4. How to cancel or request a refund</h2>
+   <ol>
+    <li>Email <a href="mailto:info@darayat.com">info@darayat.com</a> from the address you used to apply, with the subject “Refund request”.</li>
+    <li>Include your application reference (for example MEM-2027-0123) or member ID, the payment reference or UTR number, and the reason for your request.</li>
+    <li>We confirm receipt within 2 working days and give you a decision within 7 working days.</li>
+   </ol>
+
+   <h2>5. How refunds are paid</h2>
+   <ul>
+    <li>Approved refunds are made to the original payment method (the same UPI account, card or bank account) through our payment provider. We cannot pay refunds in cash or to a different account.</li>
+    <li>We start the refund within 7 working days of approving it. The money usually reaches you within 5 to 7 working days after that, depending on your bank or card issuer.</li>
+    <li>Refunds are made in the currency you paid in. For international payments, the amount you receive may differ slightly because of exchange rates and charges set by your bank or card issuer, which are outside our control.</li>
+    <li>Where a refund is given because DARAYAT declined an application or cancelled an event, we refund the full amount you paid, without deductions.</li>
+   </ul>
+
+   <h2>6. Contact</h2>
+   <p>For any question about cancellations or refunds, write to <a href="mailto:info@darayat.com">info@darayat.com</a>.</p>
+  </article>
+ </div></section>
+</div>
+
+<div data-page="delivery" hidden>
+ <section class="phero dark lg-hero"><span class="orb" aria-hidden="true"></span><div class="wrap">
+  <p class="crumb"><a href="#home">Home</a> / Policies / Delivery Policy</p>
+  <h1 class="rv">Delivery Policy</h1>
+  <p class="lead rv d1">DARAYAT’s services are delivered online. Nothing is shipped by post. This page explains what you receive and when.</p>
+  <p class="lgdate rv d2">Last updated: 27 December 2026</p>
+ </div></section>
+ <section class="band"><div class="wrap legal">
+  <nav class="lgnav" aria-label="Policies"><b>Policies</b><a href="#terms">Terms &amp; Conditions</a><a href="#privacy">Privacy Policy</a><a href="#refunds">Cancellation &amp; Refund Policy</a><a href="#delivery" aria-current="page">Delivery Policy</a></nav>
+  <article class="lgbody">
+   <h2>1. Digital delivery only</h2>
+   <p>DARAYAT does not sell or ship physical goods. Membership, certificates, member cards, award certificates and event access are all delivered electronically, by email to the address you give us and through darayat.com. No shipping or delivery charges apply.</p>
+
+   <h2>2. Membership</h2>
+   <div class="lgtable" role="region" aria-label="Delivery timeline" tabindex="0">
+    <table>
+     <thead><tr><th>Step</th><th>When</th></tr></thead>
+     <tbody>
+      <tr><td>Email confirming your application and its reference number</td><td>Straight away when you submit</td></tr>
+      <tr><td>Payment confirmation from our payment provider</td><td>Straight away when your payment succeeds</td></tr>
+      <tr><td>Decision on Student, Associate and Institutional applications</td><td>Within 7 working days of payment</td></tr>
+      <tr><td>Member ID, digital certificate and digital member card, by email</td><td>Within 7 working days of approval</td></tr>
+      <tr><td>Listing in the member directory and verification tool</td><td>Within 7 working days of approval</td></tr>
+      <tr><td>Fellowship decision</td><td>After evaluation by the Fellowship Committee; we tell you the expected timeline when you apply</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <p>Your membership term starts on the date your membership is activated, not the date you paid.</p>
+
+   <h2>3. Awards</h2>
+   <p>Award certificates are sent as high-resolution PDF files by email after the results are announced, and each one can be checked using its certificate number on the <a href="#aw-verify">award verification</a> tool.</p>
+
+   <h2>4. Events</h2>
+   <p>For online events, the joining link is emailed to registered participants before the event starts.</p>
+
+   <h2>5. If something does not arrive</h2>
+   <p>Please check your spam or junk folder first. If you have not received an email within the times above, write to <a href="mailto:info@darayat.com">info@darayat.com</a> with your application reference or member ID and we will resend it. If we cannot deliver a membership you paid for, you will receive a full refund as set out in our <a href="#refunds">Cancellation &amp; Refund Policy</a>.</p>
+  </article>
+ </div></section>
+</div>
 </main>
 
 <footer>
@@ -937,7 +1220,7 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
   <div><h4>Research areas</h4><ul><li><a href="#digital-policy">Digital Technology &amp; Policy</a></li><li><a href="#public-health">Public Health &amp; Society</a></li><li><a href="#climate">Climate &amp; Sustainability</a></li></ul></div>
   <div><h4>Contact</h4><ul><li><a href="mailto:info@darayat.com">info@darayat.com</a></li><li><a href="tel:+44234500000">+44 234 500 000</a></li><li>Grays, RM16 6BG, UK</li></ul></div>
  </div>
- <div class="base"><div class="wrap"><span>© 2026 DARAYAT. All rights reserved.</span><span>Independent research &amp; policy community</span></div></div>
+ <div class="base"><div class="wrap"><span>© 2026 DARAYAT. All rights reserved.</span><nav class="pol" aria-label="Policies"><a href="#terms">Terms &amp; Conditions</a><a href="#privacy">Privacy Policy</a><a href="#refunds">Cancellation &amp; Refunds</a><a href="#delivery">Delivery Policy</a></nav></div></div>
 </footer>
 
 <script>
@@ -1282,7 +1565,7 @@ cv.parentElement.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999;});
 document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
 
 /* router */
-const TITLES={home:'DARAYAT — Research Community',about:'About — DARAYAT','focus-areas':'Research Areas — DARAYAT','digital-policy':'Digital Technology & Policy — DARAYAT','public-health':'Public Health & Society — DARAYAT',climate:'Climate & Sustainability — DARAYAT',blog:'Blog — DARAYAT',awards:'Research Awards — DARAYAT',membership:'Membership — DARAYAT',contact:'Contact — DARAYAT'};
+const TITLES={home:'DARAYAT — Research Community',about:'About — DARAYAT','focus-areas':'Research Areas — DARAYAT','digital-policy':'Digital Technology & Policy — DARAYAT','public-health':'Public Health & Society — DARAYAT',climate:'Climate & Sustainability — DARAYAT',blog:'Blog — DARAYAT',awards:'Research Awards — DARAYAT',membership:'Membership — DARAYAT',contact:'Contact — DARAYAT',terms:'Terms & Conditions — DARAYAT',privacy:'Privacy Policy — DARAYAT',refunds:'Cancellation & Refund Policy — DARAYAT',delivery:'Delivery Policy — DARAYAT'};
 const nav=$('#nav'),menu=$('#menu');
 const closeMenu=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu');};
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(o));menu.setAttribute('aria-label',o?'Close menu':'Open menu');});
