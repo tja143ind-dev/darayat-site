@@ -814,6 +814,7 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
    <p class="lead" style="margin-top:24px">Nominate a colleague, a student — or yourself. One nomination per category per nominee, and up to two categories per nominee in a cycle.</p>
    <p class="m" style="margin-top:20px" id="awFormNote"></p></div>
   <form id="aform" class="rv d2" novalidate>
+   <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="a-hp">Leave this field empty</label><input id="a-hp" name="website_hp" tabindex="-1" autocomplete="off"></div>
    <label for="a-cat">Award category<select id="a-cat" name="cat"></select></label>
    <p class="feeline" id="a-elig"></p>
    <p class="sect-h">Nominee</p>
@@ -846,8 +847,8 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
    <label class="chk"><input type="checkbox" name="d1"> The information provided is accurate to the best of my knowledge.</label>
    <label class="chk"><input type="checkbox" name="d2"> I accept that the jury's decision is final.</label>
    <p class="err" id="aerr" role="alert"></p>
-   <div><button class="btn ink" type="submit">Prepare nomination <span class="ar" aria-hidden="true">→</span></button></div>
-   <div class="note" id="anote" hidden>Your email app should open with the nomination ready to send to <b>info@darayat.com</b>. If it doesn't, <button type="button" class="linkbtn" data-copy="a">copy the nomination</button> and email it to us. We acknowledge every nomination by email.</div>
+   <div><button class="btn ink" type="submit" id="a-btn">Submit nomination <span class="ar" aria-hidden="true">→</span></button></div>
+   <div class="note" id="anote" hidden role="status"></div>
   </form>
  </div></section>
 
@@ -1237,9 +1238,28 @@ const route=()=>{
 addEventListener('hashchange',route);
 drawPosts();renderHomeLatest();route();loadLive();
 
+/* award nominations: sent to the DARAYAT server, which emails the awards team privately */
+const AF_START=Date.now();
+async function sendNomination(f,err,note){
+ const btn=$('#a-btn');
+ if(!/darayat\.com$/i.test(location.hostname)){err.textContent='This preview cannot send nominations. Please use the form on darayat.com.';return;}
+ const g=n=>f.elements[n];
+ const data={cat:g('cat').value,name:g('name').value.trim(),email:g('email').value.trim(),desig:g('desig').value.trim(),aff:g('aff').value.trim(),country:g('country').value.trim(),stage:g('stage').value,profile:g('profile').value.trim(),cv:g('cv').value.trim(),stmt:g('stmt').value.trim(),self:g('self').checked,nname:g('nname').value.trim(),nemail:g('nemail').value.trim(),rel:g('rel').value.trim(),consent:g('consent').checked,d1:g('d1').checked,d2:g('d2').checked,website_hp:g('website_hp').value,elapsed:Math.round((Date.now()-AF_START)/1000)};
+ btn.disabled=true;const label=btn.innerHTML;btn.textContent='Sending…';note.hidden=true;
+ try{
+  const r=await fetch('/wp-json/darayat/v1/nominate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit'});
+  let j={};try{j=await r.json();}catch(_){}
+  if(r.ok&&j.ok){
+   note.innerHTML=`<b>✓ Nomination received.</b> Your reference is <b>${esc(j.ref)}</b>. Please keep it for your records. Our awards team reviews every nomination and will contact you by email.`;
+   note.hidden=false;f.querySelectorAll('input:not([type=checkbox]):not([type=hidden]),textarea').forEach(x=>{if(x.name!=='website_hp')x.value='';});f.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);$('#a-nominator').hidden=false;drawWC();
+   note.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+  }else{err.textContent=j.error||'We could not send your nomination. Please try again in a few minutes.';}
+ }catch(_){err.textContent='We could not reach the server. Please check your connection and try again.';}
+ finally{btn.disabled=false;btn.innerHTML=label;}
+}
 /* forms (no server: prepare an email) */
 const bodies={};
-function wire(id,prefix,subject,fields){
+function wire(id,prefix,subject,fields,send){
  const f=$('#'+id),err=$('#'+prefix+'err'),note=$('#'+prefix+'note');
  f.addEventListener('submit',e=>{
   e.preventDefault();
@@ -1248,13 +1268,14 @@ function wire(id,prefix,subject,fields){
   err.textContent='';
   const lines=[...f.elements].filter(x=>x.name&&x.type!=='submit'&&x.type!=='button'&&!x.closest('[hidden]')).map(x=>x.type==='hidden'?`Founding fee: ${x.value||'—'}`:x.type==='checkbox'?`[${x.checked?'x':' '}] ${x.labels[0].textContent.trim()}`:`${x.labels&&x.labels[0]?x.labels[0].firstChild.textContent.trim()||x.labels[0].textContent.trim():x.name}: ${x.value.trim()||'—'}`);
   bodies[prefix]=lines.join('\n');
+  if(send){send(f,err,note);return;}
   note.hidden=false;
   const a=document.createElement('a');a.href=`mailto:info@darayat.com?subject=${encodeURIComponent(subject(v))}&body=${encodeURIComponent(bodies[prefix])}`;a.click();
  });
 }
 wire('mform','m',v=>'Membership application: '+v('type'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['aff','Please enter your university or organisation.'],['country','Please enter your country of residence.'],['qual','Please enter your highest qualification.'],['yrs','Please enter your years of research experience.'],['cv','Please add a link to your CV or research profile (starting with https://).'],['msg','Please complete the last field.']]);
 wire('sform','s',v=>'Article submission: '+v('title'),[['name','Please enter your name.'],['email','Please enter the email you used for membership.'],['aff','Please enter your affiliation.'],['title','Please enter the article title.'],['words','Please enter the approximate word count.'],['abs','Please add a short abstract.'],['link','Please add a link to your manuscript (starting with https://).'],['bio','Please add a short author bio.'],['c1','Article submissions are open to DARAYAT members only.'],['c2','Please confirm the article is your original, unpublished work.'],['c3','Please agree to editorial review and revision.']]);
-wire('aform','a',v=>'Award nomination: '+v('cat')+' — '+v('name'),[['name','Please enter the nominee\'s name.'],['email','Please enter the nominee\'s email address.'],['desig','Please enter the nominee\'s designation.'],['aff','Please enter the nominee\'s institution.'],['country','Please enter the nominee\'s country.'],['profile','Please add a research profile link (starting with https://).'],['cv','Please add a link to the CV and evidence (starting with https://).'],['stmt','Please write why the nominee deserves the award.'],['stmt',`Please keep the statement to ${AW.maxWords} words or fewer.`,t=>words(t)<=AW.maxWords],['nname','Please enter your name as nominator.'],['nemail','Please enter your email address.'],['rel','Please describe your relationship to the nominee.'],['consent','Please confirm the nominee knows about and agrees to this nomination.'],['d1','Please confirm the information is accurate.'],['d2','Please accept that the jury\'s decision is final.']]);
+wire('aform','a',v=>'Award nomination: '+v('cat')+' — '+v('name'),[['name','Please enter the nominee\'s name.'],['email','Please enter the nominee\'s email address.'],['desig','Please enter the nominee\'s designation.'],['aff','Please enter the nominee\'s institution.'],['country','Please enter the nominee\'s country.'],['profile','Please add a research profile link (starting with https://).'],['cv','Please add a link to the CV and evidence (starting with https://).'],['stmt','Please write why the nominee deserves the award.'],['stmt',`Please keep the statement to ${AW.maxWords} words or fewer.`,t=>words(t)<=AW.maxWords],['nname','Please enter your name as nominator.'],['nemail','Please enter your email address.'],['rel','Please describe your relationship to the nominee.'],['consent','Please confirm the nominee knows about and agrees to this nomination.'],['d1','Please confirm the information is accurate.'],['d2','Please accept that the jury\'s decision is final.']],sendNomination);
 wire('cform','c',v=>'Enquiry: '+v('topic'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['msg','Please write your message.']]);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(bodies[b.dataset.copy]||'');b.textContent='copied';}catch(_){b.textContent='copy not available here — please select and copy your text';}});
 }
