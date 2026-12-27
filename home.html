@@ -443,6 +443,52 @@ footer .pol a:hover{color:#fff}
 @media(max-width:900px){.legal{grid-template-columns:1fr;gap:32px}.lgnav{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.lgnav b{grid-column:1/-1}}
 @media(max-width:480px){.lgnav{grid-template-columns:1fr}}
 @media(max-width:600px){.lgtable table{min-width:0;font-size:14px}.lgtable th,.lgtable td{padding:12px 14px}}
+
+/* membership application + payment */
+.ap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.aphead{position:sticky;top:112px}
+.apsteps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:0;counter-reset:s}
+.apsteps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.apsteps li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--brass);color:var(--brassD);font:500 17px var(--serif)}
+.apsteps b{font-size:16px}.apsteps span{font-size:14px;color:var(--mute)}
+.apform{gap:8px;background:var(--white);border:1px solid var(--line);padding:clamp(24px,4vw,44px)}
+.apform fieldset{border:0;margin:0;padding:0 0 26px;display:grid;gap:18px;border-bottom:1px solid var(--line)}
+.apform fieldset+fieldset{padding-top:26px}
+.apform legend{display:flex;align-items:center;gap:12px;font:500 22px/1.2 var(--serif);color:var(--ink);padding:0;margin-bottom:18px}
+.apform legend span{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--on);display:grid;place-items:center;font:600 14px var(--sans)}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.f3 .span2{grid-column:span 2}
+.flabel{font-size:14px;font-weight:600;margin-bottom:4px}.flabel .m{font-weight:400}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.areas .flabel{grid-column:1/-1}
+.apform .wc{margin-top:0;font-weight:400}
+.apform .chk a{color:var(--brassD);text-decoration:underline;text-underline-offset:3px}
+.feebox{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--brass);padding:18px 20px;display:grid;gap:8px;font-size:15px;color:var(--ink2)}
+.feebox:empty{display:none}
+.fbmain{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.fbmain small{font-size:13px;color:var(--mute);width:100%}
+.fbmain b{font:500 34px/1 var(--serif);color:var(--ink)}.fbmain span{color:var(--mute)}
+.apsubmit{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px}.apsubmit .m{font-size:14px}
+.paybox{grid-column:2;background:var(--white);border:1px solid var(--line);padding:clamp(24px,4vw,44px);display:grid;gap:18px;outline:none}
+.paybox h3{font:500 clamp(26px,3vw,34px)/1.15 var(--serif)}
+.pygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.pyamt,.pyref{background:var(--paper);padding:20px 22px;display:grid;gap:6px;justify-items:start}
+.pyamt small,.pyref small{font-size:13px;color:var(--mute)}
+.pyamt b{font:500 44px/1 var(--serif);color:var(--ink)}
+.pyref b{font:600 24px/1.1 var(--sans);letter-spacing:.04em;color:var(--ink)}
+.pyamt span,.pyref span{font-size:14px;color:var(--mute)}
+.cpbtn{font:600 13px var(--sans);background:none;border:1px solid var(--line);padding:6px 12px;cursor:pointer;color:var(--ink2)}
+.cpbtn:hover{border-color:var(--ink);color:var(--ink)}
+.pysteps{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:16px;color:var(--ink2)}
+.pysteps li::marker{color:var(--brassD);font-weight:600}
+.pyacts{display:flex;flex-wrap:wrap;gap:14px}
+.pysmall{font-size:14px;color:var(--mute)}.pysmall a{color:var(--brassD);text-decoration:underline}
+.paybox .line{color:var(--ink)}
+.confirmpay{grid-column:2;border:1px solid var(--line);background:var(--white)}
+.confirmpay summary{cursor:pointer;padding:18px 22px;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.confirmpay summary::-webkit-details-marker{display:none}
+.confirmpay summary::after{content:"+";font:400 24px/1 var(--serif);color:var(--brassD)}
+.confirmpay[open] summary::after{content:"−"}
+.confirmpay form{border-top:1px solid var(--line);background:var(--paper)}
+@media(max-width:980px){.ap{grid-template-columns:1fr}.aphead{position:static}.confirmpay,.paybox{grid-column:1}}
+@media(max-width:560px){.f3{grid-template-columns:1fr}.f3 .span2{grid-column:auto}.areas{grid-template-columns:1fr}.pyamt b{font-size:38px}}
 </style>
 </head>
 <body>
@@ -699,7 +745,7 @@ footer .pol a:hover{color:#fff}
   </div>
   <div class="curbar rv"><span class="frate"><i></i>Founding rates 2026–27</span><div class="cur" id="cur" role="group" aria-label="Show prices for"><button type="button" data-c="INR">India · ₹ INR</button><button type="button" data-c="USD">International · $ USD</button></div></div>
   <div class="tiers4" id="tiers"></div>
-  <p class="m rv" style="margin-top:28px;font-size:15px">Members in India pay in Indian rupees (₹); international members pay in US dollars ($). Founding rates apply to members approved during 2026–27. Fees are paid only after your application is approved — we email payment details with your approval. Indian prices are subject to GST where applicable.</p>
+  <p class="m rv" style="margin-top:28px;font-size:15px">Members in India pay in Indian rupees (₹); international members pay in US dollars ($). Founding rates apply to members approved during 2026–27. Fees are paid securely through Razorpay when you apply and are refunded in full if your application is not approved. Fellowship fees are requested only if Fellowship is awarded. Indian prices are subject to GST where applicable.</p>
  </div></section>
 
  <section class="band dark"><div class="wrap found">
@@ -760,36 +806,107 @@ footer .pol a:hover{color:#fff}
   </div>
  </div></section>
 
- <section class="band" id="apply"><div class="wrap g2">
-  <div class="rv"><p class="kick">Apply now</p><h2>Membership application</h2><p class="lead" style="margin-top:24px">Choose your grade and tell us about your work. We'll reply by email with the next steps.</p>
-   <p class="m" style="margin-top:24px">Distinguished Fellowship is by invitation only. To suggest a candidate, <a class="more" href="#contact">contact us</a>.</p></div>
-  <form id="mform" class="rv d2" novalidate>
-   <div class="f2">
-    <label for="m-name">Full name<input id="m-name" name="name" autocomplete="name" required></label>
-    <label for="m-email">Email<input id="m-email" name="email" type="email" autocomplete="email" required></label>
-   </div>
-   <div class="f2">
-    <label for="m-type">Membership grade<select id="m-type" name="type"><option>Student Member</option><option selected>Associate Member (1 year)</option><option>Associate Member (3 years)</option><option>Fellow</option><option>Institutional Partner</option></select></label>
-    <label for="m-aff">University or organisation<input id="m-aff" name="aff" autocomplete="organization" required></label>
-   </div>
-   <div class="f2">
-    <label for="m-area">Main research area<select id="m-area" name="area"><option>Digital Technology &amp; Policy</option><option>Public Health &amp; Society</option><option>Climate &amp; Sustainability</option><option>More than one</option></select></label>
-    <label for="m-orcid">ORCID iD (optional)<input id="m-orcid" name="orcid" placeholder="0000-0000-0000-0000"></label>
-   </div>
-   <label for="m-country">Country of residence<input id="m-country" name="country" autocomplete="country-name" required></label>
-   <p class="feeline" id="feeline" aria-live="polite"></p><input type="hidden" name="fee" id="m-fee">
-   <div class="fellowx" id="fellowx" hidden>
+ <section class="band" id="apply"><div class="wrap ap">
+  <div class="aphead rv">
+   <p class="kick">Apply now</p><h2>Membership application</h2>
+   <p class="lead" style="margin-top:24px">It takes about five minutes. After you apply you get a reference number and can pay your fee straight away through Razorpay. If your application is not approved, your fee is refunded in full.</p>
+   <ol class="apsteps" aria-label="How it works"><li><b>Apply</b><span>Fill in this form</span></li><li><b>Pay</b><span>Securely with Razorpay</span></li><li><b>Review</b><span>Within 7 working days</span></li><li><b>Welcome</b><span>Member ID and certificate by email</span></li></ol>
+   <p class="m" style="margin-top:22px;font-size:15px">Fellowship has no application fee: the lifetime fee is requested only if Fellowship is awarded. Distinguished Fellowship is by invitation only. To suggest a candidate, <a class="more" href="#contact">contact us</a>.</p>
+  </div>
+
+  <form id="mform" class="apform rv d1" novalidate>
+   <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="m-hp">Leave this field empty</label><input id="m-hp" name="website_hp" tabindex="-1" autocomplete="off"></div>
+
+   <fieldset><legend><span>1</span>Membership</legend>
     <div class="f2">
-     <label for="m-qual">Highest qualification<input id="m-qual" name="qual"></label>
-     <label for="m-yrs">Years of research experience<input id="m-yrs" name="yrs" inputmode="numeric"></label>
+     <label for="m-type">Membership grade<select id="m-type" name="grade"><option>Student Member</option><option selected>Associate Member (1 year)</option><option>Associate Member (3 years)</option><option>Fellow</option><option>Institutional Partner</option></select></label>
+     <label for="m-region">Where are you based?<select id="m-region" name="region"><option value="India">India (pay in ₹ INR)</option><option value="International">Outside India (pay in $ USD)</option></select></label>
     </div>
-    <label for="m-cv">Link to your CV or research profile<input id="m-cv" name="cv" type="url" placeholder="Google Scholar, ORCID or a CV link"></label>
-   </div>
-   <label for="m-msg"><span id="m-msg-l">Your research interests</span><textarea id="m-msg" name="msg" required></textarea></label>
+    <div class="feebox" id="feebox" aria-live="polite"></div>
+   </fieldset>
+
+   <fieldset><legend><span>2</span>About you</legend>
+    <div class="f3">
+     <label for="m-title">Title (optional)<select id="m-title" name="title"><option value=""></option><option>Prof.</option><option>Dr.</option><option>Mr.</option><option>Ms.</option><option>Mx.</option></select></label>
+     <label for="m-name" class="span2">Full name<input id="m-name" name="name" autocomplete="name" required></label>
+    </div>
+    <div class="f2">
+     <label for="m-email">Email<input id="m-email" name="email" type="email" autocomplete="email" required></label>
+     <label for="m-phone">Phone, with country code<input id="m-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required></label>
+    </div>
+    <div class="f2">
+     <label for="m-country">Country<input id="m-country" name="country" autocomplete="country-name" required></label>
+     <label for="m-city">City<input id="m-city" name="city" autocomplete="address-level2" required></label>
+    </div>
+   </fieldset>
+
+   <fieldset><legend><span>3</span>Your work</legend>
+    <div class="f2">
+     <label for="m-stage" id="m-stage-w">Current career stage<select id="m-stage" name="stage"><option value="">Choose…</option><option>Undergraduate student</option><option>Master’s student</option><option>Doctoral scholar</option><option>Postdoctoral researcher</option><option>Faculty or academic staff</option><option>Independent researcher</option><option>Industry or policy professional</option><option>Other</option></select></label>
+     <label for="m-pos"><span id="m-pos-l">Current position or designation</span><input id="m-pos" name="pos" placeholder="e.g. PhD Scholar, Assistant Professor" required></label>
+    </div>
+    <div class="f2">
+     <label for="m-aff"><span id="m-aff-l">University or organisation</span><input id="m-aff" name="aff" autocomplete="organization" required></label>
+     <label for="m-dept">Department or school (optional)<input id="m-dept" name="dept"></label>
+    </div>
+    <div class="areas" role="group" aria-labelledby="m-areas-l"><p id="m-areas-l" class="flabel">Research areas <span class="m">(choose one or more)</span></p>
+     <label class="chk"><input type="checkbox" name="areas" value="Digital Technology & Policy"> Digital Technology &amp; Policy</label>
+     <label class="chk"><input type="checkbox" name="areas" value="Public Health & Society"> Public Health &amp; Society</label>
+     <label class="chk"><input type="checkbox" name="areas" value="Climate & Sustainability"> Climate &amp; Sustainability</label>
+     <label class="chk"><input type="checkbox" name="areas" value="Other / interdisciplinary"> Other / interdisciplinary</label>
+    </div>
+    <div class="fellowx" id="fellowx" hidden>
+     <div class="f2">
+      <label for="m-qual">Highest qualification<input id="m-qual" name="qual" placeholder="e.g. PhD in Computer Science"></label>
+      <label for="m-yrs">Years of research experience<input id="m-yrs" name="yrs" inputmode="numeric"></label>
+     </div>
+    </div>
+    <div class="instx" id="instx" hidden>
+     <label for="m-orgsize">How many people would you like to enrol?<select id="m-orgsize" name="orgsize"><option value="">Choose…</option><option>Up to 10</option><option>11–25</option><option>26–50</option><option>More than 50</option></select></label>
+    </div>
+    <div class="f2">
+     <label for="m-orcid">ORCID iD (optional)<input id="m-orcid" name="orcid" placeholder="0000-0000-0000-0000"></label>
+     <label for="m-profile">Research profile link (optional)<input id="m-profile" name="profile" type="url" placeholder="Google Scholar, ResearchGate, university page"></label>
+    </div>
+    <label for="m-cv"><span id="m-cv-l">CV link (optional)</span><input id="m-cv" name="cv" type="url" placeholder="Google Drive, Dropbox or website link to your CV"></label>
+    <label for="m-msg"><span id="m-msg-l">Your research interests and why you want to join</span><textarea id="m-msg" name="msg" required></textarea><span class="wc" id="m-wc">0 / 400 words</span></label>
+   </fieldset>
+
+   <fieldset><legend><span>4</span>Declarations</legend>
+    <label for="m-heard">How did you hear about DARAYAT? (optional)<select id="m-heard" name="heard"><option value=""></option><option>Colleague or supervisor</option><option>University or department</option><option>LinkedIn</option><option>Other social media</option><option>Search engine</option><option>DARAYAT event</option><option>Other</option></select></label>
+    <label class="chk"><input type="checkbox" name="listed" checked> Show my name, grade and affiliation in the public member directory once I am approved.</label>
+    <label class="chk"><input type="checkbox" name="accurate"> The information I have given is true and complete.</label>
+    <label class="chk"><input type="checkbox" name="agree"> I accept the <a href="#terms">Terms &amp; Conditions</a>, <a href="#privacy">Privacy Policy</a> and <a href="#refunds">Cancellation &amp; Refund Policy</a>.</label>
+   </fieldset>
+
    <p class="err" id="merr" role="alert"></p>
-   <div><button class="btn ink" type="submit">Prepare application <span class="ar" aria-hidden="true">→</span></button></div>
-   <div class="note" id="mnote" hidden>Your email app should open with your application ready to send to <b>info@darayat.com</b>. If it doesn't, <button type="button" class="linkbtn" data-copy="m">copy your application</button> and email it to us. No payment is needed now — we send payment details only if your application is approved.</div>
+   <div class="apsubmit"><button class="btn ink" type="submit" id="m-btn">Submit application <span class="ar" aria-hidden="true">→</span></button><p class="m">You will see your reference and payment step next.</p></div>
   </form>
+
+  <div class="paybox" id="mpay" hidden tabindex="-1" aria-live="polite"></div>
+
+  <details class="confirmpay rv" id="confirm-pay">
+   <summary><b>Already applied and paid?</b> Confirm your payment here</summary>
+   <form id="pform" novalidate>
+    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="p-hp">Leave this field empty</label><input id="p-hp" name="website_hp" tabindex="-1" autocomplete="off"></div>
+    <p class="m">Enter the details from your Razorpay receipt so we can match your payment to your application.</p>
+    <div class="f2">
+     <label for="p-ref">Application reference<input id="p-ref" name="ref" placeholder="MEM-2027-0123" autocapitalize="characters" required></label>
+     <label for="p-email">Email you applied with<input id="p-email" name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <div class="f3">
+     <label for="p-pid" class="span2">Razorpay payment ID or UPI / UTR number<input id="p-pid" name="pid" placeholder="pay_ABC123xyz or 12-digit UTR" required></label>
+     <label for="p-amount">Amount paid (₹)<input id="p-amount" name="amount" inputmode="decimal" required></label>
+    </div>
+    <div class="f2">
+     <label for="p-date">Date of payment<input id="p-date" name="date" type="date"></label>
+     <label for="p-note">Note (optional)<input id="p-note" name="note"></label>
+    </div>
+    <p class="err" id="perr" role="alert"></p>
+    <div><button class="btn ink" type="submit" id="p-btn">Confirm payment <span class="ar" aria-hidden="true">→</span></button></div>
+    <div class="note" id="pnote" hidden></div>
+   </form>
+  </details>
  </div></section>
 
  <section class="band white"><div class="wrap g2">
@@ -1284,7 +1401,7 @@ const FAQ=[
  ['Who can join DARAYAT?','Students, researchers, academics and professionals interested in how emerging technologies are governed. Student and Associate membership are open to anyone who meets the description; Fellowship is merit-based.'],
  ['How much does membership cost?','FAQ_FEES'],
  ['Which currency do I pay in?','Members based in India pay in Indian rupees (₹). Members outside India pay in US dollars ($). Choose India or International above the membership grades to see the prices that apply to you.'],
- ['When do I pay?','Only after your application is approved. We email you the payment details together with your approval, and your membership starts once payment is received.'],
+ ['When do I pay?','Straight after you submit your application. You get a reference number and pay securely through Razorpay by UPI, card or netbanking. We review your application within 7 working days of payment, and if it is not approved your fee is refunded in full. Fellowship is different: there is no application fee, and the lifetime fee is requested only if Fellowship is awarded.'],
  ['How long does membership last?','Student and Institutional memberships last one year and can be renewed. Associate membership lasts one year, or three years if you choose the three-year option. Fellowship is held for life.'],
  ['How are Fellows selected?','Applications and nominations are screened for eligibility and then assessed by the Fellowship Committee on research record, impact and contribution. There is no application fee; the one-time lifetime fee is payable only if Fellowship is awarded.'],
  ['Can I move from Associate Member to Fellow?','Yes. Associate Members can apply for Fellowship at any time once they meet the criteria.'],
@@ -1317,10 +1434,7 @@ function drawCmp(){$('#cmp').innerHTML=`<table><thead><tr><th scope="col">Benefi
 function faqFees(){const F=FEES,S=F['Student Member'],A=F['Associate Member'],W=F['Fellow'],I=F['Institutional Partner'];return `Founding rates for 2026–27. Members in India pay in Indian rupees: Student Member ${amt(S,'INR')} per year; Associate Member ${amt(A,'INR')} per year or ${amt(A.multi,'INR')} for three years; Fellow ${amt(W,'INR')} one-time for life; Institutional Partner ${amt(I,'INR')} per year. Indian prices are subject to GST where applicable. International members pay in US dollars: Student Member ${amt(S,'USD')} per year; Associate Member ${amt(A,'USD')} per year or ${amt(A.multi,'USD')} for three years; Fellow ${amt(W,'USD')} one-time for life; Institutional Partner ${amt(I,'USD')} per year. There is no application fee for Fellowship.`;}
 function drawFaq(){const open=[...$$('#faq details')].map(d=>d.open);$('#faq').innerHTML=FAQ.map(([q,a],i)=>`<details${open[i]?' open':''}><summary>${esc(q)}</summary><p>${esc(a==='FAQ_FEES'?faqFees():a)}</p></details>`).join('');}
 function feeFor(type){if(type==='Associate Member (3 years)'){return {f:FEES['Associate Member'].multi,per:'for 3 years'};}const k=type.replace(/ \(1 year\)$/,'');const f=FEES[k];return f?{f,per:f.per==='year'?'per year':'one-time, lifetime'}:null;}
-function drawFeeLine(){const t=$('#m-type').value,x=feeFor(t);if(!x){$('#feeline').textContent='';$('#m-fee').value='';return;}
- $('#feeline').innerHTML=`Founding fee for this grade: <b>${amt(x.f,'INR')}</b> ${esc(x.per)} for members in India, or <b>${amt(x.f,'USD')}</b> ${esc(x.per)} for international members${t==='Fellow'?' — payable only if awarded.':'. Payable after approval.'}`;
- $('#m-fee').value=`${amt(x.f,'INR')} (India) / ${amt(x.f,'USD')} (international) ${x.per}`;}
-function setCur(c){CUR=c;try{localStorage.setItem('darayat_cur',c);}catch(_){}drawTiers();drawCmp();drawFeeLine();}
+function setCur(c){CUR=c;try{localStorage.setItem('darayat_cur',c);}catch(_){}const mr=$('#m-region');if(mr)mr.value=c==='INR'?'India':'International';drawTiers();drawCmp();drawFeeLine();}
 $('#cur').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCur(b.dataset.c);});
 drawTiers();drawCmp();drawFaq();
 /* verification + directory */
@@ -1337,9 +1451,69 @@ const drawDir=()=>{const t=$('#dq').value.trim().toLowerCase(),g=$('#dg').value;
   :!list.length?'<div class="dirempty">No members match your search.</div>'
   :list.map(m=>`<div class="mrow"><span class="av" aria-hidden="true">${esc(m.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><div><b>${esc(m.name)}</b><p class="m" style="font-size:14px">${esc(m.grade)}${m.founding?' · Founding Member':''}${m.aff?' · '+esc(m.aff):''}</p></div></div>`).join('');};
 $('#dq').addEventListener('input',drawDir);$('#dg').addEventListener('change',drawDir);drawDir();
-/* Fellow-only fields */
-function fellowToggle(){drawFeeLine();const f=$('#m-type').value==='Fellow';$('#fellowx').hidden=!f;$('#m-msg-l').textContent=f?'Summary of your research contributions':($('#m-type').value==='Institutional Partner'?'How would you like to partner with us?':'Your research interests');}
-$('#m-type').addEventListener('change',fellowToggle);fellowToggle();
+/* membership application: fee box, grade-specific fields, server submission and payment step */
+const PAYRATE=93; /* ₹ per $ for international members paying through Razorpay; keep in step with DARAYAT_USD_INR on the server */
+const M_START=Date.now(),M_MAX=400;
+function drawFeeLine(){const t=$('#m-type').value,x=feeFor(t),box=$('#feebox');if(!x||!box){if(box)box.innerHTML='';return;}
+ const c=$('#m-region').value==='India'?'INR':'USD',main=amt(x.f,c),inrPay=c==='INR'?x.f.inr:Math.round(x.f.usd*PAYRATE);
+ let h=`<div class="fbmain"><small>Your fee</small><b>${main}</b><span>${esc(x.per)}</span></div>`;
+ if(t==='Fellow')h+=`<p>No application fee. The lifetime fee is requested only if Fellowship is awarded.</p>`;
+ else if(c==='INR')h+=`<p>You pay after you submit, by UPI, card or netbanking through Razorpay. Fully refunded if your application is not approved.</p>`;
+ else h+=`<p>International members pay through Razorpay by card, in rupees: <b>${fmt(inrPay,'INR')}</b> (about ${main}). Your card provider converts it automatically. Fully refunded if your application is not approved.</p>`;
+ box.innerHTML=h;}
+function fellowToggle(){const t=$('#m-type').value,fel=t==='Fellow',inst=t==='Institutional Partner';
+ $('#fellowx').hidden=!fel;$('#instx').hidden=!inst;$('#m-stage-w').hidden=inst;
+ $('#m-pos-l').textContent=inst?'Your role at the organisation':'Current position or designation';
+ $('#m-aff-l').textContent=inst?'Organisation name':'University or organisation';
+ $('#m-cv-l').textContent=fel?'CV link':'CV link (optional)';
+ $('#m-msg-l').textContent=fel?'Summary of your research contributions and impact':(inst?'How would you like to partner with DARAYAT?':'Your research interests and why you want to join');
+ drawFeeLine();}
+$('#m-type').addEventListener('change',fellowToggle);
+$('#m-region').value=CUR==='INR'?'India':'International';
+$('#m-region').addEventListener('change',()=>setCur($('#m-region').value==='India'?'INR':'USD'));
+fellowToggle();
+const mwc=()=>{const n=words($('#m-msg').value);$('#m-wc').textContent=`${n} / ${M_MAX} words`;$('#m-wc').classList.toggle('over',n>M_MAX);};
+$('#m-msg').addEventListener('input',mwc);
+const onSite=()=>/darayat\.com$/i.test(location.hostname);
+$('#mform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,g=n=>f.elements[n],v=n=>g(n).value.trim(),err=$('#merr'),btn=$('#m-btn');
+ const t=v('grade'),fel=t==='Fellow',inst=t==='Institutional Partner',areas=[...f.querySelectorAll('input[name=areas]:checked')].map(x=>x.value),n=words(v('msg'));
+ const url=s=>!s||/^https?:\/\/\S+\.\S+/.test(s);
+ const checks=[[!v('name'),'name','Please enter your full name.'],[!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')),'email','Please enter a valid email address.'],[!/^\+?[0-9 ()\-]{7,20}$/.test(v('phone')),'phone','Please enter a valid phone number, with country code.'],[!v('country'),'country','Please enter your country.'],[!v('city'),'city','Please enter your city.'],[!inst&&!v('stage'),'stage','Please choose your current career stage.'],[!v('pos'),'pos',inst?'Please enter your role at the organisation.':'Please enter your current position.'],[!v('aff'),'aff',inst?'Please enter the organisation name.':'Please enter your university or organisation.'],[!areas.length,null,'Please choose at least one research area.'],[fel&&!v('qual'),'qual','Please enter your highest qualification.'],[fel&&!v('yrs'),'yrs','Please enter your years of research experience.'],[!!v('orcid')&&!/^\d{4}-\d{4}-\d{4}-\d{3}[\dXx]$/.test(v('orcid')),'orcid','Please enter your ORCID iD as 0000-0000-0000-0000, or leave it empty.'],[!url(v('profile')),'profile','Please check the research profile link (it should start with https://).'],[(fel&&!v('cv'))||!url(v('cv')),'cv',fel?'Please add a link to your CV (starting with https://).':'Please check the CV link (it should start with https://).'],[n<10,'msg','Please write a few sentences (at least 10 words) about your work.'],[n>M_MAX,'msg',`Please keep your statement to ${M_MAX} words or fewer.`],[!g('accurate').checked,'accurate','Please confirm that your information is true and complete.'],[!g('agree').checked,'agree','Please accept the Terms, Privacy Policy and Refund Policy.']];
+ for(const [bad,el,msg] of checks){if(bad){err.textContent=msg;(el?g(el):f.querySelector('input[name=areas]')).focus();return;}}
+ err.textContent='';
+ if(!onSite()){err.textContent='This preview cannot send applications. Please use the form on darayat.com.';return;}
+ const data={grade:t,region:v('region'),title:v('title'),name:v('name'),email:v('email'),phone:v('phone'),country:v('country'),city:v('city'),stage:inst?'':v('stage'),pos:v('pos'),aff:v('aff'),dept:v('dept'),areas,qual:fel?v('qual'):'',yrs:fel?v('yrs'):'',orgsize:inst?v('orgsize'):'',orcid:v('orcid').toUpperCase(),profile:v('profile'),cv:v('cv'),msg:v('msg'),heard:v('heard'),listed:g('listed').checked,accurate:true,agree:true,website_hp:v('website_hp'),elapsed:Math.round((Date.now()-M_START)/1000)};
+ btn.disabled=true;const label=btn.innerHTML;btn.textContent='Sending…';
+ try{const r=await fetch('/wp-json/darayat/v1/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit'});let j={};try{j=await r.json();}catch(_){}
+  if(r.ok&&j.ok)showPay(j,data.email);else err.textContent=j.error||'We could not send your application. Please try again in a few minutes.';}
+ catch(_){err.textContent='We could not reach the server. Please check your connection and try again.';}
+ finally{btn.disabled=false;btn.innerHTML=label;}});
+function showPay(j,email){const box=$('#mpay'),ref=esc(j.ref),cp=`<button type="button" class="cpbtn" data-cp="${ref}">Copy</button>`;
+ if(!j.pay){box.innerHTML=`<p class="kick">Application received</p><h3>Thank you. Your Fellowship application is in.</h3><div class="pyref"><small>Your reference</small><b>${ref}</b>${cp}</div><p>We have emailed a confirmation to <b>${esc(email)}</b>. The Fellowship Committee will assess your application and write to you with its decision. There is nothing to pay now: the lifetime fee is requested only if Fellowship is awarded.</p>`;}
+ else{const inr=fmt(j.inr,'INR'),safe=/^https:\/\//.test(j.payUrl||'')?j.payUrl:'https://razorpay.me/@darayat';
+  box.innerHTML=`<p class="kick">Step 2 of 4 · Pay your fee</p><h3>Application received. Now pay your membership fee.</h3>
+  <div class="pygrid"><div class="pyamt"><small>Amount to pay</small><b>${inr}</b>${j.usd?`<span>Your ${esc(j.fee)} fee, paid in rupees</span>`:`<span>${esc(j.grade)} · ${esc(j.term)}</span>`}<button type="button" class="cpbtn" data-cp="${j.inr}">Copy amount</button></div>
+  <div class="pyref"><small>Your reference</small><b>${ref}</b>${cp}<span>Write this in the payment note</span></div></div>
+  <ol class="pysteps"><li>Click <b>Pay securely with Razorpay</b>. The payment page opens in a new tab.</li><li>Enter the amount exactly: <b>${inr}</b>.</li><li>In the description or note, type your reference <b>${ref}</b>.</li><li>Pay by UPI, card or netbanking. Razorpay then shows a payment ID that starts with <b>pay_</b>.</li><li>Come back here and press <b>I have paid</b> to confirm.</li></ol>
+  <div class="pyacts"><a class="btn gold" href="${esc(safe)}" target="_blank" rel="noopener">Pay ${inr} securely with Razorpay <span class="ar" aria-hidden="true">→</span></a><button class="btn line" type="button" id="py-paid">I have paid — confirm payment</button></div>
+  <p class="pysmall">Payments are processed securely by Razorpay on behalf of DARAYAT. The payment page may show the name of DARAYAT’s registered account holder. We have also emailed these instructions to <b>${esc(email)}</b>. Not approved? You get a full refund (<a href="#refunds">Refund Policy</a>).</p>`;}
+ $('#mform').hidden=true;box.hidden=false;
+ $('#p-ref').value=j.ref;$('#p-email').value=email;if(j.inr&&j.pay)$('#p-amount').value=j.inr;
+ const pb=$('#py-paid');if(pb)pb.addEventListener('click',()=>{const d=$('#confirm-pay');d.open=true;d.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});setTimeout(()=>$('#p-pid').focus({preventScroll:true}),RM?0:500);});
+ box.focus({preventScroll:true});box.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;const old=b.textContent;try{await navigator.clipboard.writeText(b.dataset.cp);b.textContent='Copied';}catch(_){b.textContent='Select and copy';}setTimeout(()=>b.textContent=old,1600);});
+$('#pform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,g=n=>f.elements[n],v=n=>g(n).value.trim(),err=$('#perr'),note=$('#pnote'),btn=$('#p-btn');
+ const ref=v('ref').toUpperCase().replace(/\s+/g,'');
+ const checks=[[!/^MEM-\d{4}-\d{4,}$/.test(ref),'ref','Please enter your application reference, for example MEM-2027-0123.'],[!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')),'email','Please enter the email address you applied with.'],[!/^[A-Za-z0-9_\-]{6,60}$/.test(v('pid')),'pid','Please enter the payment ID from Razorpay (it starts with pay_) or your UPI / UTR number.'],[!/^[0-9,.]+$/.test(v('amount')),'amount','Please enter the amount you paid, in rupees.']];
+ for(const [bad,el,msg] of checks){if(bad){err.textContent=msg;g(el).focus();return;}}
+ err.textContent='';note.hidden=true;
+ if(!onSite()){err.textContent='This preview cannot send payment confirmations. Please use the form on darayat.com.';return;}
+ btn.disabled=true;const label=btn.innerHTML;btn.textContent='Sending…';
+ try{const r=await fetch('/wp-json/darayat/v1/paid',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,email:v('email'),pid:v('pid'),amount:v('amount'),date:v('date'),note:v('note'),website_hp:v('website_hp')}),credentials:'omit'});let j={};try{j=await r.json();}catch(_){}
+  if(r.ok&&j.ok){note.innerHTML=`<b>✓ Thank you. Payment details received for ${esc(ref)}.</b> We will check the payment in Razorpay and review your application within 7 working days. Your member ID and certificate will arrive by email.${j.match===false?' <br>The amount you entered is different from the fee for your grade. If that is a mistake, simply send the form again with the right amount; otherwise we will contact you.':''}`;note.hidden=false;g('pid').value='';}
+  else err.textContent=j.error||'We could not send your payment details. Please try again in a few minutes.';}
+ catch(_){err.textContent='We could not reach the server. Please check your connection and try again.';}
+ finally{btn.disabled=false;btn.innerHTML=label;}});
 /* member card tilt */
 const card=$('#idcard');if(card&&!RM){card.parentElement.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty('--ry',(x*22)+'deg');card.style.setProperty('--rx',(-y*16)+'deg');card.style.setProperty('--sh',(x*120)+'%');});card.parentElement.addEventListener('pointerleave',()=>{card.style.removeProperty('--ry');card.style.removeProperty('--rx');card.style.removeProperty('--sh');});}
 
@@ -1573,6 +1747,7 @@ const route=()=>{
  let h=(location.hash||'#home').slice(1);
  if(h==='apply'){location.hash='membership';setTimeout(()=>$('#apply').scrollIntoView(),50);return;}
  if(h==='nominate'||h==='aw-verify'){const t=h;location.hash='awards';setTimeout(()=>$('#'+t).scrollIntoView(),50);return;}
+ if(h==='confirm-pay'){location.hash='membership';setTimeout(()=>{const d=$('#confirm-pay');d.open=true;d.scrollIntoView();},50);return;}
  if(h==='verify'){location.hash='membership';setTimeout(()=>$('#verify').scrollIntoView(),50);return;}
  if(h==='submit'){location.hash='blog';setTimeout(()=>$('#submit').scrollIntoView(),50);return;}
  if(h==='main')return;
@@ -1622,7 +1797,6 @@ function wire(id,prefix,subject,fields,send){
   const a=document.createElement('a');a.href=`mailto:info@darayat.com?subject=${encodeURIComponent(subject(v))}&body=${encodeURIComponent(bodies[prefix])}`;a.click();
  });
 }
-wire('mform','m',v=>'Membership application: '+v('type'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['aff','Please enter your university or organisation.'],['country','Please enter your country of residence.'],['qual','Please enter your highest qualification.'],['yrs','Please enter your years of research experience.'],['cv','Please add a link to your CV or research profile (starting with https://).'],['msg','Please complete the last field.']]);
 wire('sform','s',v=>'Article submission: '+v('title'),[['name','Please enter your name.'],['email','Please enter the email you used for membership.'],['aff','Please enter your affiliation.'],['title','Please enter the article title.'],['words','Please enter the approximate word count.'],['abs','Please add a short abstract.'],['link','Please add a link to your manuscript (starting with https://).'],['bio','Please add a short author bio.'],['c1','Article submissions are open to DARAYAT members only.'],['c2','Please confirm the article is your original, unpublished work.'],['c3','Please agree to editorial review and revision.']]);
 wire('aform','a',v=>'Award nomination: '+v('cat')+' — '+v('name'),[['name','Please enter the nominee\'s name.'],['email','Please enter the nominee\'s email address.'],['desig','Please enter the nominee\'s designation.'],['aff','Please enter the nominee\'s institution.'],['country','Please enter the nominee\'s country.'],['profile','Please add a research profile link (starting with https://).'],['cv','Please add a link to the CV and evidence (starting with https://).'],['stmt','Please write why the nominee deserves the award.'],['stmt',`Please keep the statement to ${AW.maxWords} words or fewer.`,t=>words(t)<=AW.maxWords],['nname','Please enter your name as nominator.'],['nemail','Please enter your email address.'],['rel','Please describe your relationship to the nominee.'],['consent','Please confirm the nominee knows about and agrees to this nomination.'],['d1','Please confirm the information is accurate.'],['d2','Please accept that the jury\'s decision is final.']],sendNomination);
 wire('cform','c',v=>'Enquiry: '+v('topic'),[['name','Please enter your name.'],['email','Please enter a valid email address.'],['msg','Please write your message.']]);
