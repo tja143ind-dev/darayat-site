@@ -363,6 +363,28 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 .wc{font-size:13px;color:var(--mute);text-align:right;margin-top:-12px}
 .wc.over{color:#A3261B;font-weight:600}
 .sect-h{font:400 24px var(--serif);margin:8px 0 -4px;padding-top:16px;border-top:1px solid var(--line)}
+/* people */
+.pf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.pf button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--white);border-radius:99px;font:500 15px var(--sans);color:var(--ink);cursor:pointer}
+.pf button[aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.pgroup{margin-bottom:56px}.pgroup:last-child{margin-bottom:0}
+.pgroup>h3{font:400 30px var(--serif);margin-bottom:6px}
+.pgroup>p{color:var(--ink2);margin-bottom:28px;max-width:640px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
+.person{background:var(--white);border:1px solid var(--line);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.person:hover{transform:translateY(-5px);box-shadow:0 28px 56px -30px rgba(11,22,38,.45)}
+.person .ph{aspect-ratio:1/1;position:relative;background:linear-gradient(160deg,#E9E1D0,#D8CDB6);overflow:hidden}
+.person .ph img,.person .ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.person .ph .lead-badge{position:absolute;left:12px;top:12px;font-size:12px;font-weight:600;background:var(--ink);color:var(--brass);padding:4px 10px;border-radius:99px}
+.person .tx{padding:20px 20px 22px}
+.person .role{font-size:13px;font-weight:600;color:var(--brassD);margin-bottom:6px}
+.person h4{margin:0;font:400 22px/1.2 var(--serif)}
+.person h4.tba{color:var(--mute);font-style:italic}
+.person .area{font-size:14px;color:var(--ink2);margin-top:6px}
+.person a.pl{display:inline-block;margin-top:10px;font-size:14px;font-weight:600}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.person .tx{padding:14px}.person h4{font-size:18px}.person .area{font-size:13px}.person .ph .lead-badge{font-size:11px;left:8px;top:8px}}
+.invite{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;padding:32px 36px;background:var(--ink);color:var(--on);margin-top:56px}
+.invite h3{font:400 28px var(--serif)}.invite p{color:var(--onm);margin-top:6px;max-width:560px}
 /* fees */
 .curbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
 .cur{display:inline-flex;border:1px solid var(--ink);border-radius:99px;padding:3px}
@@ -531,6 +553,12 @@ footer .base .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap
  <section class="band dark"><div class="wrap g2">
   <div class="rv"><p class="kick">Our disciplines</p><h2>Six fields, one table.</h2><p class="lead" style="margin-top:24px">Technology questions don't respect academic boundaries. Our members bring the expertise each question needs.</p></div>
   <div class="rows rv d2" id="disc"></div>
+ </div></section>
+ <section class="band white" id="people"><div class="wrap">
+  <div class="head rv"><div><p class="kick">Our people</p><h2>Leadership and boards</h2><p class="lead" style="margin-top:20px">DARAYAT is guided by scientists and academics from across disciplines and regions. Appointments are being made for our founding boards; profiles appear here as they are confirmed.</p></div></div>
+  <div class="pf rv" id="pf" role="group" aria-label="Show"></div>
+  <div id="peopleList"></div>
+  <div class="invite rv"><div><h3>Join a DARAYAT board</h3><p>We welcome expressions of interest from established scientists and academics who share our commitment to independent, evidence-based research.</p></div><a class="btn gold" href="#contact">Express interest <span class="ar" aria-hidden="true">→</span></a></div>
  </div></section>
 </div>
 
@@ -1184,6 +1212,44 @@ $('#avform').addEventListener('submit',e=>{e.preventDefault();const id=String($(
  r.className='vres ok';r.innerHTML=`<b>✓ Verified award</b><br>${esc(a.name)} — ${esc(a.award)} ${esc(a.year)}<br>${esc(a.aff)}${a.country?', '+esc(a.country):''}`;});
 drawAwards();drawCats();drawElig();drawWC();
 setInterval(()=>{const k=awStatus().k;if(k!==drawAwards._k){drawAwards._k=k;drawAwards();}},60000);drawAwards._k=awStatus().k;
+
+/* ===== People: add a name, affiliation and photo URL to fill a position ===== */
+const PEOPLE_GROUPS=[
+ {id:'leadership',name:'Executive Leadership',d:'Responsible for DARAYAT\u2019s direction, operations and governance.'},
+ {id:'advisory',name:'Scientific Advisory Board',d:'Senior scientists and academics who advise on research priorities and standards in each field.'},
+ {id:'editorial',name:'Editorial Board — The DARAYAT Review',d:'Editors who review, revise and approve every article we publish.'},
+ {id:'jury',name:'Awards Jury — DARAYAT Research Awards',d:'Independent jurors who evaluate nominations against the published criteria.'}];
+const PEOPLE=[
+ {g:'leadership',role:'President',area:'Strategy, governance and partnerships',lead:1},
+ {g:'leadership',role:'Vice-President, Research',area:'Research programmes and working groups'},
+ {g:'leadership',role:'Secretary-General',area:'Operations, membership and administration'},
+ {g:'leadership',role:'Director, Global Partnerships',area:'Institutional partners and international collaboration'},
+ {g:'advisory',role:'Chair, Scientific Advisory Board',area:'Responsible technology and public policy',lead:1},
+ {g:'advisory',role:'Advisory Board Member',area:'Artificial intelligence governance and ethics'},
+ {g:'advisory',role:'Advisory Board Member',area:'Cybersecurity and digital policy'},
+ {g:'advisory',role:'Advisory Board Member',area:'Public health informatics'},
+ {g:'advisory',role:'Advisory Board Member',area:'Climate and sustainability science'},
+ {g:'advisory',role:'Advisory Board Member',area:'Law, regulation and human rights'},
+ {g:'advisory',role:'Advisory Board Member',area:'Security studies and international relations'},
+ {g:'advisory',role:'Advisory Board Member',area:'Development and the Global South'},
+ {g:'editorial',role:'Editor-in-Chief',area:'The DARAYAT Review',lead:1},
+ {g:'editorial',role:'Associate Editor',area:'Digital Technology & Policy'},
+ {g:'editorial',role:'Associate Editor',area:'Public Health & Society'},
+ {g:'editorial',role:'Associate Editor',area:'Climate & Sustainability'},
+ {g:'jury',role:'Chair, Awards Jury',area:'DARAYAT Research Awards',lead:1},
+ {g:'jury',role:'Jury Member',area:'Science, engineering and technology'},
+ {g:'jury',role:'Jury Member',area:'Health and life sciences'},
+ {g:'jury',role:'Jury Member',area:'Social sciences, law and policy'}];
+/* to fill a position, add e.g.  name:'Prof. A. Name', aff:'University, Country', photo:'https://darayat.com/wp-content/uploads/…jpg', link:'https://orcid.org/…' */
+const portrait=(i)=>{const tones=[['#D9CDB4','#B9A880'],['#D3D8DE','#A7B1BD'],['#D6DCD6','#A9B7AA'],['#E2D5C6','#C2A88C']][i%4];
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="pg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${tones[0]}"/><stop offset="1" stop-color="${tones[1]}"/></linearGradient></defs><rect width="200" height="200" fill="url(#pg${i})"/><circle cx="100" cy="80" r="34" fill="#0B1626" fill-opacity=".18"/><path d="M34 200c4-44 32-70 66-70s62 26 66 70z" fill="#0B1626" fill-opacity=".18"/><text x="100" y="188" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#0B1626" fill-opacity=".45" letter-spacing="1">PHOTO TO FOLLOW</text></svg>`;};
+let pgSel='all';
+function drawPeople(){
+ $('#pf').innerHTML=[['all','All'],...PEOPLE_GROUPS.map(g=>[g.id,g.name.split(' —')[0]])].map(([id,n])=>`<button type="button" data-g="${id}" aria-pressed="${id===pgSel}">${esc(n)}</button>`).join('');
+ $('#peopleList').innerHTML=PEOPLE_GROUPS.filter(g=>pgSel==='all'||g.id===pgSel).map(g=>`<div class="pgroup"><h3>${esc(g.name)}</h3><p>${esc(g.d)}</p><div class="pgrid">${PEOPLE.map((p,i)=>[p,i]).filter(([p])=>p.g===g.id).map(([p,i])=>`<article class="person"><div class="ph">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name||p.role)}" loading="lazy">`:portrait(i)}${p.lead?'<span class="lead-badge">Chair</span>'.replace('Chair',p.role.startsWith('Chair')?'Chair':p.role==='President'?'President':'Lead'):''}</div><div class="tx"><p class="role">${esc(p.role)}</p>${p.name?`<h4>${esc(p.name)}</h4>`:'<h4 class="tba">Appointment forthcoming</h4>'}<p class="area">${esc(p.aff||p.area)}</p>${p.aff?`<p class="area" style="margin-top:2px">${esc(p.area)}</p>`:''}${p.link?`<a class="pl more" href="${esc(p.link)}" target="_blank" rel="noopener">Profile →</a>`:''}</div></article>`).join('')}</div></div>`).join('');
+}
+$('#pf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pgSel=b.dataset.g;drawPeople();}});
+drawPeople();
 
 /* scroll reveal */
 const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
